@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import api from "../../api/api.js";
 import Products from "./ProductCard.jsx";
 
@@ -23,11 +23,31 @@ const categories = [
 function Medicine() {
   const [search, setSearch] = useState("");
   const [activeCategory, setActiveCategory] = useState("All Medicines");
-
+  const observerRef = useRef(null);
   const [medicines, setMedicines] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          fetchProducts();
+        }
+      },
+      {
+        root: null,
+        rootMargin: "200px",
+        threshold: 0,
+      }
+    );
+
+    if (observerRef.current) {
+      observer.observe(observerRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
   // Fetch Medicines
   useEffect(() => {
     const getAllMedicines = async () => {
@@ -198,6 +218,10 @@ function Medicine() {
 
           )
         )}
+        <div
+          ref={observerRef}
+          className="h-10 w-full"
+        ></div>
 
       </div>
     </div>

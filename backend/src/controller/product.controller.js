@@ -3,18 +3,36 @@ import authMiddleware, { requireRole } from "../middleware/auth.middleware.js"
 
 
 
+
 const getAllProduct = async (req, res) => {
     try {
-        const medicines = await Product.find({});
+        // Pagination
+        const page = Math.max(Number(req.query.page) || 1, 1);
+        const limit = Math.min(
+            Math.max(Number(req.query.limit) || 20, 1),
+            100
+        );
 
-        // console.log("Database:", Product.db.name);
-        // console.log("Collection:", Product.collection.name);
-        // console.log("Total medicines:", medicines.length);
+        const skip = (page - 1) * limit;
+
+        // Fetch medicines
+        const [medicines, total] = await Promise.all([
+            Product.find({})
+                .sort({ _id: -1 })
+                .skip(skip)
+                .limit(limit),
+
+            Product.countDocuments({})
+        ]);
 
         return res.status(200).json({
             success: true,
             message: "Medicines fetched successfully",
             count: medicines.length,
+            total,
+            page,
+            limit,
+            hasMore: skip + medicines.length < total,
             data: medicines
         });
 
@@ -27,6 +45,7 @@ const getAllProduct = async (req, res) => {
         });
     }
 };
+
 
 
 
