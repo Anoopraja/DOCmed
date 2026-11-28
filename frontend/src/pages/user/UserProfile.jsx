@@ -186,7 +186,7 @@ const openEditAddress = (address) => {
       await api.post("/user/logout");
 
       setUser(null);
-      navigate("/user/login");
+      navigate("/login");
     } catch (err) {
       setError(
         err.response?.data?.message || "Unable to logout. Please try again."

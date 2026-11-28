@@ -39,9 +39,8 @@ const Navbar = () => {
             return;
           }
         } catch (error) {
-          // Try shopowner next
+          console.error("ye ky ho gya")
         }
-
         // Check shopowner
         try {
           const { data } = await api.get("/shopowner/me");
@@ -51,8 +50,15 @@ const Navbar = () => {
             return;
           }
         } catch (error) {
-          // No authenticated user found
+          console.error("nhi hua");
         }
+        try {
+          const { data } = await api.get("/admin/me");
+          if(active && data.success){
+            setUser(data.user)
+          }
+        }
+        catch(err){}
 
         if (active) {
           setUser(null);

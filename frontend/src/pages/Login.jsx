@@ -295,6 +295,17 @@ export default function Login() {
                 </Link>
               </p>
             </div>
+            <Link
+            to="/adminlogin"
+            className="text-center pt-20"
+            >
+              <p className="text-sm text-gray-400">
+                Are you an admin?{" "}
+                <span className="text-[#b5f36d] font-semibold hover:text-orange-400 transition">
+                  Login as Admin
+                </span>
+              </p>
+            </Link>
 
             {/* Footer */}
             <div className="border-t border-white/10 mt-10 pt-6">

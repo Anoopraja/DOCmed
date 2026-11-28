@@ -7,7 +7,6 @@ export default function ProductCard({ product }) {
   const [message, setMessage] = useState("");
 
   if (!product) return null;
-
   const addToCart = async (productId) => {
     try {
       setLoading(true);
