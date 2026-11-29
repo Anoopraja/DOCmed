@@ -14,6 +14,7 @@ app.use(cookieParser());
 app.use(cors({
     origin: [
         "http://localhost:5173",
+        "https://onlydocmed.anooplofi.me/"
     ],
     credentials: true
 }));
