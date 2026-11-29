@@ -8,36 +8,44 @@ export default function ProductCard({ product }) {
 
   if (!product) return null;
   const addToCart = async (productId) => {
-    try {
-      setLoading(true);
-      setMessage("");
+  try {
+    // Check login status
+    const user = JSON.parse(localStorage.getItem("user"));
 
-      const { data } = await api.post("/cart/add", {
-        productId,
-        quantity: 1
-      });
-
-      if (data.success) {
-        setMessage("Product added to cart successfully!");
-      } else {
-        setMessage(data.message || "Unable to add product.");
-      }
-
-    } catch (error) {
-      console.error(
-        "Error adding to cart:",
-        error.response?.data || error.message
-      );
-
-      setMessage(
-        error.response?.data?.message ||
-        "Unable to add product to cart."
-      );
-
-    } finally {
-      setLoading(false);
+    if (!user) {
+      setMessage("Please login first to add products to cart.");
+      return;
     }
-  };
+
+    setLoading(true);
+    setMessage("");
+
+    const { data } = await api.post("/cart/add", {
+      productId,
+      quantity: 1
+    });
+
+    if (data.success) {
+      setMessage("Product added to cart successfully!");
+    } else {
+      setMessage(data.message || "Unable to add product.");
+    }
+
+  } catch (error) {
+    console.error(
+      "Error adding to cart:",
+      error.response?.data || error.message
+    );
+
+    setMessage(
+      error.response?.data?.message ||
+      "Unable to add product to cart."
+    );
+
+  } finally {
+    setLoading(false);
+  }
+};
 
   return (
     <div className="mx-auto mt-4 w-full max-w-[320px] overflow-hidden rounded-2xl border border-white/10 bg-[#262d36] p-4 transition hover:border-[#5fd08a]/50">

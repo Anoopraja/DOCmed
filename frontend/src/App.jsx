@@ -12,6 +12,7 @@ import UserProfile from "./pages/user/UserProfile.jsx";
 import AdminLogin from "./pages/AdminLogin.jsx";
 import ShopowerProfile from "./pages/user/ShopownerProfile.jsx";
 import AdminProfile from "./pages/user/AdminProfile.jsx";
+
 export default function App() {
   return (
     <div className="min-h-screen bg-[#111920] text-white">
