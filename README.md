@@ -55,34 +55,7 @@ DOCmed is a MERN-stack based healthcare and medicine e-commerce platform designe
 - Role-Based Access Control
 
 **Payment**
-- Razorpay (planned integration)
-
-## 📂 Project Structure
-
-```text
-DOCmed/
-│
-├── frontend/
-│   ├── public/
-│   └── src/
-│       ├── components/
-│       ├── pages/
-│       ├── api/
-│       ├── assets/
-│       └── App.jsx
-│
-├── backend/
-│   ├── controllers/
-│   ├── models/
-│   ├── routes/
-│   ├── middleware/
-│   ├── config/
-│   └── server.js
-│
-└── README.md
-```
-
-*The structure above is illustrative; adjust it to match the actual repository.*
+- Razorpay (planned integration under process)
 
 ## ⚙️ Installation & Setup
 
