@@ -6,33 +6,12 @@ import authMiddleware, { requireRole } from "../middleware/auth.middleware.js"
 
 const getAllProduct = async (req, res) => {
     try {
-        // Pagination
-        const page = Math.max(Number(req.query.page) || 1, 1);
-        const limit = Math.min(
-            Math.max(Number(req.query.limit) || 20, 1),
-            100
-        );
-
-        const skip = (page - 1) * limit;
-
-        // Fetch medicines
-        const [medicines, total] = await Promise.all([
-            Product.find({})
-                .sort({ _id: -1 })
-                .skip(skip)
-                .limit(limit),
-
-            Product.countDocuments({})
-        ]);
+        const medicines = await Product.find({}).sort({ _id: -1 });
 
         return res.status(200).json({
             success: true,
             message: "Medicines fetched successfully",
             count: medicines.length,
-            total,
-            page,
-            limit,
-            hasMore: skip + medicines.length < total,
             data: medicines
         });
 
