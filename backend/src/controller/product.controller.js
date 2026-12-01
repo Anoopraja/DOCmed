@@ -4,27 +4,33 @@ import authMiddleware, { requireRole } from "../middleware/auth.middleware.js"
 
 
 
+
 const getAllProduct = async (req, res) => {
-    try {
+  try {
+    const totalProducts = await Product.countDocuments();
 
-        const medicines = await Product.find({}).sort({ _id: -1 })
+    const medicines = await Product.find()
+      .sort({ _id: -1 })
+      .limit(40);
 
-        return res.status(200).json({
-            success: true,
-            message: "Medicines fetched successfully",
-            count: medicines.length,
-            data: medicines
-        });
+    console.log("Total Products:", totalProducts);
+    console.log("Fetched Products:", medicines.length);
 
-    } catch (error) {
-        console.error("Get All Medicine Error:", error);
-
-        return res.status(500).json({
-            success: false,
-            message: error.message
-        });
-    }
+    return res.status(200).json({
+      success: true,
+      totalProducts,
+      count: medicines.length,
+      data: medicines,
+    });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
 };
+
 
 
 

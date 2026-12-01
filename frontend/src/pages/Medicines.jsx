@@ -1,4 +1,4 @@
-
+import InfiniteScroll from "react-infinite-scroll-component";
 import { useState, useEffect } from "react";
 import api from "../../api/api.js";
 import Products from "./ProductCard.jsx";
@@ -10,40 +10,69 @@ import {
 } from "lucide-react";
 
 function Medicine() {
-  const [search, setSearch] = useState("");
+
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [hasMore, setHasMore] = useState(true);
   const [activeCategory, setActiveCategory] = useState("All Medicines");
-
+  const [search, setSearch] = useState("");
   const [medicines, setMedicines] = useState([]);
-
   const [loading, setLoading] = useState(true);
-
   const [error, setError] = useState("");
-
   // Initial Fetch
-  useEffect(() => {
-    let cancelled = false;
+  // useEffect(() => {
+  //   let cancelled = false;
 
-    const fetchInitialMedicines = async () => {
+    // Fetch Medicines
+    const fetchInitialMedicines = async (offset = 0) => {
       try {
-        const response = await api.get("/product/allproducts");
-        if (cancelled) return;
+        if (offset === 0) {
+          setLoading(true);
+        } else {
+          setLoadingMore(true);
+        }
+
+        setError("");
+
+        console.log("Fetching offset:", offset);
+
+        const response = await api.get(
+          `/product/allproducts?limit=40&offset=${offset}`
+        );
 
         const newMedicines = response.data.data || [];
-        setMedicines(newMedicines);
+
+        
+        console.log("Received medicines:", newMedicines.length);
+
+        setMedicines((prev) =>
+          offset === 0
+            ? newMedicines
+            : [...prev, ...newMedicines]
+        );
+
+        setHasMore(newMedicines.length === 40);
+
       } catch (error) {
-        if (cancelled) return;
-        console.error("Error fetching medicines:", error);
+        console.error("Medicine fetch error:", error);
+
         setError("Unable to fetch medicines.");
+
       } finally {
-        if (!cancelled) setLoading(false);
+        setLoading(false);
+        setLoadingMore(false);
       }
     };
 
-    fetchInitialMedicines();
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+    useEffect(() => {
+      fetchInitialMedicines(0);
+    },[])
+
+
+  //   fetchInitialMedicines();
+  //   return () => {
+  //     cancelled = true;
+  //   };
+  // }, []);
 
   // Search and Category Filter
   const filteredMedicines = medicines.filter((medicine) => {
@@ -102,30 +131,30 @@ function Medicine() {
         {/* Loading */}
         {loading && (
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-      {Array.from({ length: 8 }).map((_, index) => (
-        <div
-          key={index}
-          className="mt-4 w-full animate-pulse rounded-2xl border border-white/10 bg-[#262d36] p-4"
-        >
-          {/* Medicine Name */}
-          <div className="h-5 w-3/4 rounded-md bg-gray-600/50" />
+            {Array.from({ length: 8 }).map((_, index) => (
+              <div
+                key={index}
+                className="mt-4 w-full animate-pulse rounded-2xl border border-white/10 bg-[#262d36] p-4"
+              >
+                {/* Medicine Name */}
+                <div className="h-5 w-3/4 rounded-md bg-gray-600/50" />
 
-          {/* Manufacturer */}
-          <div className="mt-3 h-4 w-1/2 rounded-md bg-gray-600/40" />
+                {/* Manufacturer */}
+                <div className="mt-3 h-4 w-1/2 rounded-md bg-gray-600/40" />
 
-          {/* Price Section */}
-          <div className="mt-6 border-t border-white/10 pt-4">
-            <div className="h-6 w-1/3 rounded-md bg-green-500/20" />
+                {/* Price Section */}
+                <div className="mt-6 border-t border-white/10 pt-4">
+                  <div className="h-6 w-1/3 rounded-md bg-green-500/20" />
+                </div>
+
+                {/* Add To Cart Button */}
+                <div className="mt-5 h-10 w-full rounded-xl bg-green-500/20" />
+
+                {/* Buy Now Button */}
+                <div className="mt-3 h-10 w-full rounded-xl bg-gray-600/30" />
+              </div>
+            ))}
           </div>
-
-          {/* Add To Cart Button */}
-          <div className="mt-5 h-10 w-full rounded-xl bg-green-500/20" />
-
-          {/* Buy Now Button */}
-          <div className="mt-3 h-10 w-full rounded-xl bg-gray-600/30" />
-        </div>
-      ))}
-    </div>
         )}
 
         {/* Error */}
@@ -139,11 +168,32 @@ function Medicine() {
         {!loading && !error && (
 
           filteredMedicines.length > 0 ? (
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {filteredMedicines.map((medicine) => (
-                <Products key={medicine._id} product={medicine} />
-              ))}
-            </div>
+
+            <InfiniteScroll
+              dataLength={medicines.length}
+              next={() => fetchInitialMedicines(medicines.length)}
+              hasMore={hasMore}
+              loader={
+                <p className="col-span-full py-8 text-center text-gray-400">
+                  Loading more medicines...
+                </p>
+              }
+              endMessage={
+                <p className="col-span-full py-8 text-center text-gray-500">
+                  All medicines loaded.
+                </p>
+              }
+            >
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                {filteredMedicines.map((medicine) => (
+                  <Products
+                    key={medicine._id}
+                    product={medicine}
+                  />
+                ))}
+              </div>
+            </InfiniteScroll>
+
 
           ) : (
 
