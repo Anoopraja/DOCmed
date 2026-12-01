@@ -7,14 +7,13 @@ DOCmed is a MERN-stack based healthcare and medicine e-commerce platform designe
 ### 👤 User
 - User registration and login
 - Browse and search medicines
-- View medicine details
 - Add medicines to cart
-- Manage shopping cart
+- Manage product cart
 - Place and manage orders
 - Manage user profile
 
 ### 🏪 Shop Owner
-- Shop owner registration and login
+- Shopowner registration and login
 - Manage medicine inventory
 - Add, update and manage medicines
 - Manage incoming orders
