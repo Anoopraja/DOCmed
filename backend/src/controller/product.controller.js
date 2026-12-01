@@ -6,7 +6,8 @@ import authMiddleware, { requireRole } from "../middleware/auth.middleware.js"
 
 const getAllProduct = async (req, res) => {
     try {
-        const medicines = await Product.find({}).sort({ _id: -1 });
+
+        const medicines = await Product.find({}).sort({ _id: -1 })
 
         return res.status(200).json({
             success: true,
