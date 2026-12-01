@@ -1,5 +1,5 @@
 
-import React, { useEffect, useState } from "react";
+import { useState } from "react";
 import api from "../../api/api.js";
 
 export default function ProductCard({ product }) {
@@ -9,10 +9,9 @@ export default function ProductCard({ product }) {
   if (!product) return null;
   const addToCart = async (productId) => {
   try {
-    // Check login status
-    const user = JSON.parse(localStorage.getItem("user"));
+    const token = localStorage.getItem("token") || sessionStorage.getItem("token");
 
-    if (!user) {
+    if (!token) {
       setMessage("Please login first to add products to cart.");
       return;
     }
