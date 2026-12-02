@@ -60,7 +60,8 @@ export default function ProductCard({ product }) {
 };
 
   return (
-    <div className="mx-auto mt-4 w-full max-w-[320px] overflow-hidden rounded-md border border-docmed-line bg-docmed-surface p-4 transition hover:border-docmed-line/50">
+    <div className="mx-auto mt-4 w-full max-w-[320px]
+    h-[300px] overflow-hidden rounded-md border border-docmed-line bg-docmed-surface p-4 transition hover:border-docmed-line/50">
 
       {/* Medicine Name */}
       <h3 className="text-base font-semibold leading-relaxed text-docmed-ink sm:text-lg">

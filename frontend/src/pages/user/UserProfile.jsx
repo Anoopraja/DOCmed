@@ -38,21 +38,23 @@ const Profile = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
-const [addresses, setAddresses] = useState([]);
-// const [saveAdress, setSaveAddress] = useState([])
-const [showAddressModal, setShowAddressModal] = useState(false);
-const [editingAddress, setEditingAddress] = useState(null);
-const [addressLoading, setAddressLoading] = useState(false);
-const [addressForm, setAddressForm] = useState({
-  fullName: "",
-  phone: "",
-  addressLine: "",
-  city: "",
-  state: "",
-  pincode: "",
-  landmark: "",
-  addressType: "Home",
-});
+  const [addresses, setAddresses] = useState([]);
+  // const [saveAdress, setSaveAddress] = useState([])
+  const [showAddressModal, setShowAddressModal] = useState(false);
+  const [editingAddress, setEditingAddress] = useState(null);
+  const [addressLoading, setAddressLoading] = useState(false);
+  const [cartCount ,setCartCount] = useState(0);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [addressForm, setAddressForm] = useState({
+    fullName: "",
+    phone: "",
+    addressLine: "",
+    city: "",
+    state: "",
+    pincode: "",
+    landmark: "",
+    addressType: "Home",
+  });
   const [formData, setFormData] = useState(initialFormData);
   const [isEditing, setIsEditing] = useState(false);
   const [updating, setUpdating] = useState(false);
@@ -69,38 +71,38 @@ const [addressForm, setAddressForm] = useState({
   };
 
   const openAddAddress = () => {
-  setEditingAddress(null);
+    setEditingAddress(null);
 
-  setAddressForm({
-    fullName: "",
-    phone: "",
-    addressLine: "",
-    city: "",
-    state: "",
-    pincode: "",
-    landmark: "",
-    addressType: "Home",
-  });
+    setAddressForm({
+      fullName: "",
+      phone: "",
+      addressLine: "",
+      city: "",
+      state: "",
+      pincode: "",
+      landmark: "",
+      addressType: "Home",
+    });
 
-  setShowAddressModal(true);
-};
+    setShowAddressModal(true);
+  };
 
-const openEditAddress = (address) => {
-  setEditingAddress(address);
+  const openEditAddress = (address) => {
+    setEditingAddress(address);
 
-  setAddressForm({
-    fullName: address.fullName || "",
-    phone: address.phone || "",
-    addressLine: address.addressLine || "",
-    city: address.city || "",
-    state: address.state || "",
-    pincode: address.pincode || "",
-    landmark: address.landmark || "",
-    addressType: address.addressType || "Home",
-  });
+    setAddressForm({
+      fullName: address.fullName || "",
+      phone: address.phone || "",
+      addressLine: address.addressLine || "",
+      city: address.city || "",
+      state: address.state || "",
+      pincode: address.pincode || "",
+      landmark: address.landmark || "",
+      addressType: address.addressType || "Home",
+    });
 
-  setShowAddressModal(true);
-};
+    setShowAddressModal(true);
+  };
   // Fetch logged-in user profile
   const getProfile = async () => {
     try {
@@ -184,13 +186,17 @@ const openEditAddress = (address) => {
   const handleLogout = async () => {
     try {
       await api.post("/user/logout");
-
+    } catch (error) {
+      console.error("Logout failed:", error);
+    } finally {
       setUser(null);
+      setCartCount(0);
+      setMenuOpen(false);
+
+      localStorage.removeItem("token");
+      sessionStorage.removeItem("token");
+
       navigate("/login");
-    } catch (err) {
-      setError(
-        err.response?.data?.message || "Unable to logout. Please try again."
-      );
     }
   };
 
@@ -236,10 +242,10 @@ const openEditAddress = (address) => {
 
   const joinedDate = user.createdAt
     ? new Date(user.createdAt).toLocaleDateString("en-IN", {
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-      })
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    })
     : "Not available";
 
   // Quick navigation links
@@ -348,11 +354,11 @@ const openEditAddress = (address) => {
                 </div>
 
                 <div className="pb-1">
-                  <h2 className="text-2xl font-bold">
+                  <h2 className="text-2xl text-white font-bold">
                     {fullName}
                   </h2>
 
-                  <p className="mt-1 text-sm text-docmed-muted">
+                  <p className="mt-3 text-sm text-docmed-muted">
                     {email}
                   </p>
 
@@ -601,297 +607,296 @@ const openEditAddress = (address) => {
         </section>
 
         {/* ADDRESS SECTION */}
-       
-<section className="mt-10">
 
-  {/* Header */}
-  <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-    <div>
-      <h2 className="text-xl font-bold text-docmed-ink">
-        My Addresses
-      </h2>
-      <p className="mt-1 text-sm text-docmed-muted">
-        Manage your saved delivery addresses.
-      </p>
-    </div>
+        <section className="mt-10">
 
-    <button
-      onClick={openAddAddress}
-      className="inline-flex items-center justify-center gap-2 rounded-md bg-docmed-primary px-5 py-3 text-sm font-bold text-white transition hover:bg-docmed-primary-hover"
-    >
-      <Plus size={18} />
-      Add Address
-    </button>
-  </div>
-
-  {/* Address List */}
-  {addresses.length === 0 ? (
-    <div className="rounded-md border border-dashed border-docmed-line bg-docmed-surface px-5 py-12 text-center">
-
-      <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-docmed-primary/10 text-docmed-primary">
-        <MapPin size={26} />
-      </div>
-
-      <h3 className="font-semibold text-docmed-ink">
-        No saved addresses
-      </h3>
-
-      <p className="mt-2 text-sm text-docmed-muted">
-        Add your delivery address to make checkout easier.
-      </p>
-
-      <button
-        onClick={openAddAddress}
-        className="mt-5 rounded-md bg-docmed-primary px-5 py-3 text-sm font-bold text-white"
-      >
-        Add Your First Address
-      </button>
-    </div>
-  ) : (
-    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-
-      {addresses.map((address) => (
-        <article
-          key={address._id}
-          className="rounded-md border border-docmed-line bg-docmed-surface p-5 transition hover:border-docmed-primary/40"
-        >
-
-          <div className="flex items-start justify-between gap-3">
-
-            <div className="flex items-center gap-3">
-              <div className="rounded-md bg-docmed-primary/10 p-3 text-docmed-primary">
-                <MapPin size={21} />
-              </div>
-
-              <div>
-                <h3 className="font-semibold text-docmed-ink">
-                  {address.addressType || "Home"}
-                </h3>
-                <p className="text-xs text-docmed-muted">
-                  {address.fullName}
-                </p>
-              </div>
-            </div>
-
-            <div className="flex gap-2">
-              <button
-                onClick={() => openEditAddress(address)}
-                className="rounded-md border border-docmed-line p-2 text-docmed-muted transition hover:border-docmed-primary hover:text-docmed-primary"
-                title="Edit address"
-              >
-                <Pencil size={16} />
-              </button>
-
-              <button
-                onClick={() => deleteAddress(address._id)}
-                className="rounded-md border border-docmed-line p-2 text-docmed-muted transition hover:border-red-500 hover:text-red-400"
-                title="Delete address"
-              >
-                <Trash2 size={16} />
-              </button>
-            </div>
-
-          </div>
-
-          <div className="mt-5 space-y-2 text-sm text-docmed-muted">
-            <p>{address.addressLine}</p>
-
-            <p>
-              {address.city}, {address.state} - {address.pincode}
-            </p>
-
-            {address.landmark && (
-              <p className="text-docmed-muted">
-                Landmark: {address.landmark}
+          {/* Header */}
+          <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="text-xl font-bold text-docmed-ink">
+                My Addresses
+              </h2>
+              <p className="mt-1 text-sm text-docmed-muted">
+                Manage your saved delivery addresses.
               </p>
-            )}
-
-            <p className="pt-2 text-docmed-muted">
-              Phone: {address.phone}
-            </p>
-          </div>
-
-        </article>
-      ))}
-
-    </div>
-  )}
-</section>
-
-{/* Floating Modal */}
-{showAddressModal && (
-  <div
-    className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
-    onClick={() => setShowAddressModal(false)}
-  >
-
-    <div
-      className="relative max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-md border border-docmed-line bg-docmed-surface p-6 shadow-2xl"
-      onClick={(e) => e.stopPropagation()}
-    >
-
-      {/* Modal Header */}
-      <div className="mb-6 flex items-center justify-between">
-        <div>
-          <h2 className="text-xl font-bold text-docmed-ink">
-            {editingAddress ? "Edit Address" : "Add New Address"}
-          </h2>
-
-          <p className="mt-1 text-sm text-docmed-muted">
-            Enter your delivery details.
-          </p>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => setShowAddressModal(false)}
-          className="rounded-md border border-docmed-line p-2 text-docmed-muted transition hover:text-white"
-        >
-          <X size={20} />
-        </button>
-      </div>
-
-      {/* Form */}
-      <form onSubmit={saveAddress} className="space-y-4">
-
-        {/* Address Type */}
-        <div>
-          <label className="mb-2 block text-sm font-medium text-docmed-muted">
-            Address Type
-          </label>
-
-          <div className="grid grid-cols-2 gap-3">
-            {["Home", "Work"].map((type) => (
-              <button
-                key={type}
-                type="button"
-                onClick={() =>
-                  setAddressForm((prev) => ({
-                    ...prev,
-                    addressType: type,
-                  }))
-                }
-                className={`rounded-md border px-4 py-3 text-sm font-semibold transition ${
-                  addressForm.addressType === type
-                    ? "border-docmed-primary bg-docmed-primary/10 text-docmed-primary"
-                    : "border-docmed-line text-docmed-muted hover:border-docmed-line"
-                }`}
-              >
-                {type}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Text Fields */}
-        {[
-          {
-            name: "fullName",
-            label: "Full Name",
-            placeholder: "Enter full name",
-          },
-          {
-            name: "phone",
-            label: "Phone Number",
-            placeholder: "Enter phone number",
-          },
-          {
-            name: "addressLine",
-            label: "House No. / Street / Area",
-            placeholder: "Enter complete address",
-          },
-          {
-            name: "landmark",
-            label: "Landmark (Optional)",
-            placeholder: "Nearby landmark",
-          },
-        ].map((field) => (
-          <div key={field.name}>
-            <label className="mb-2 block text-sm font-medium text-docmed-muted">
-              {field.label}
-            </label>
-
-            <input
-              type="text"
-              name={field.name}
-              value={addressForm[field.name]}
-              onChange={handleAddressChange}
-              placeholder={field.placeholder}
-              required={field.name !== "landmark"}
-              className="w-full rounded-md border border-docmed-line bg-docmed-page px-4 py-3 text-sm text-docmed-ink outline-none placeholder:text-docmed-muted focus:border-docmed-primary"
-            />
-          </div>
-        ))}
-
-        {/* City and State */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {["city", "state"].map((field) => (
-            <div key={field}>
-              <label className="mb-2 block text-sm font-medium capitalize text-docmed-muted">
-                {field}
-              </label>
-
-              <input
-                type="text"
-                name={field}
-                value={addressForm[field]}
-                onChange={handleAddressChange}
-                placeholder={`Enter ${field}`}
-                required
-                className="w-full rounded-md border border-docmed-line bg-docmed-page px-4 py-3 text-sm text-docmed-ink outline-none placeholder:text-docmed-muted focus:border-docmed-primary"
-              />
             </div>
-          ))}
-        </div>
 
-        {/* Pincode */}
-        <div>
-          <label className="mb-2 block text-sm font-medium text-docmed-muted">
-            Pincode
-          </label>
+            <button
+              onClick={openAddAddress}
+              className="inline-flex items-center justify-center gap-2 rounded-md bg-docmed-primary px-5 py-3 text-sm font-bold text-white transition hover:bg-docmed-primary-hover"
+            >
+              <Plus size={18} />
+              Add Address
+            </button>
+          </div>
 
-          <input
-            type="text"
-            name="pincode"
-            value={addressForm.pincode}
-            onChange={handleAddressChange}
-            placeholder="Enter 6-digit pincode"
-            maxLength={6}
-            pattern="[0-9]{6}"
-            required
-            className="w-full rounded-md border border-docmed-line bg-docmed-page px-4 py-3 text-sm text-docmed-ink outline-none placeholder:text-docmed-muted focus:border-docmed-primary"
-          />
-        </div>
+          {/* Address List */}
+          {addresses.length === 0 ? (
+            <div className="rounded-md border border-dashed border-docmed-line bg-docmed-surface px-5 py-12 text-center">
 
-        {/* Footer Buttons */}
-        <div className="flex flex-col-reverse gap-3 border-t border-docmed-line pt-5 sm:flex-row sm:justify-end">
+              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-docmed-primary/10 text-docmed-primary">
+                <MapPin size={26} />
+              </div>
 
-          <button
-            type="button"
+              <h3 className="font-semibold text-docmed-ink">
+                No saved addresses
+              </h3>
+
+              <p className="mt-2 text-sm text-docmed-muted">
+                Add your delivery address to make checkout easier.
+              </p>
+
+              <button
+                onClick={openAddAddress}
+                className="mt-5 rounded-md bg-docmed-primary px-5 py-3 text-sm font-bold text-white"
+              >
+                Add Your First Address
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+
+              {addresses.map((address) => (
+                <article
+                  key={address._id}
+                  className="rounded-md border border-docmed-line bg-docmed-surface p-5 transition hover:border-docmed-primary/40"
+                >
+
+                  <div className="flex items-start justify-between gap-3">
+
+                    <div className="flex items-center gap-3">
+                      <div className="rounded-md bg-docmed-primary/10 p-3 text-docmed-primary">
+                        <MapPin size={21} />
+                      </div>
+
+                      <div>
+                        <h3 className="font-semibold text-docmed-ink">
+                          {address.addressType || "Home"}
+                        </h3>
+                        <p className="text-xs text-docmed-muted">
+                          {address.fullName}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex gap-2">
+                      <button
+                        onClick={() => openEditAddress(address)}
+                        className="rounded-md border border-docmed-line p-2 text-docmed-muted transition hover:border-docmed-primary hover:text-docmed-primary"
+                        title="Edit address"
+                      >
+                        <Pencil size={16} />
+                      </button>
+
+                      <button
+                        onClick={() => deleteAddress(address._id)}
+                        className="rounded-md border border-docmed-line p-2 text-docmed-muted transition hover:border-red-500 hover:text-red-400"
+                        title="Delete address"
+                      >
+                        <Trash2 size={16} />
+                      </button>
+                    </div>
+
+                  </div>
+
+                  <div className="mt-5 space-y-2 text-sm text-docmed-muted">
+                    <p>{address.addressLine}</p>
+
+                    <p>
+                      {address.city}, {address.state} - {address.pincode}
+                    </p>
+
+                    {address.landmark && (
+                      <p className="text-docmed-muted">
+                        Landmark: {address.landmark}
+                      </p>
+                    )}
+
+                    <p className="pt-2 text-docmed-muted">
+                      Phone: {address.phone}
+                    </p>
+                  </div>
+
+                </article>
+              ))}
+
+            </div>
+          )}
+        </section>
+
+        {/* Floating Modal */}
+        {showAddressModal && (
+          <div
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
             onClick={() => setShowAddressModal(false)}
-            className="rounded-md border border-docmed-line px-5 py-3 text-sm font-semibold text-docmed-muted transition hover:bg-docmed-surface-low"
           >
-            Cancel
-          </button>
 
-          <button
-            type="submit"
-            disabled={addressLoading}
-            className="rounded-md bg-docmed-primary px-6 py-3 text-sm font-bold text-white transition hover:bg-docmed-primary-hover disabled:opacity-50"
-          >
-            {addressLoading
-              ? "Saving..."
-              : editingAddress
-                ? "Update Address"
-                : "Save Address"}
-          </button>
+            <div
+              className="relative max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-md border border-docmed-line bg-docmed-surface p-6 shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
 
-        </div>
+              {/* Modal Header */}
+              <div className="mb-6 flex items-center justify-between">
+                <div>
+                  <h2 className="text-xl font-bold text-docmed-ink">
+                    {editingAddress ? "Edit Address" : "Add New Address"}
+                  </h2>
 
-      </form>
-    </div>
-  </div>
-)}
+                  <p className="mt-1 text-sm text-docmed-muted">
+                    Enter your delivery details.
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setShowAddressModal(false)}
+                  className="rounded-md border border-docmed-line p-2 text-docmed-muted transition hover:text-white"
+                >
+                  <X size={20} />
+                </button>
+              </div>
+
+              {/* Form */}
+              <form onSubmit={saveAddress} className="space-y-4">
+
+                {/* Address Type */}
+                <div>
+                  <label className="mb-2 block text-sm font-medium text-docmed-muted">
+                    Address Type
+                  </label>
+
+                  <div className="grid grid-cols-2 gap-3">
+                    {["Home", "Work"].map((type) => (
+                      <button
+                        key={type}
+                        type="button"
+                        onClick={() =>
+                          setAddressForm((prev) => ({
+                            ...prev,
+                            addressType: type,
+                          }))
+                        }
+                        className={`rounded-md border px-4 py-3 text-sm font-semibold transition ${addressForm.addressType === type
+                            ? "border-docmed-primary bg-docmed-primary/10 text-docmed-primary"
+                            : "border-docmed-line text-docmed-muted hover:border-docmed-line"
+                          }`}
+                      >
+                        {type}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Text Fields */}
+                {[
+                  {
+                    name: "fullName",
+                    label: "Full Name",
+                    placeholder: "Enter full name",
+                  },
+                  {
+                    name: "phone",
+                    label: "Phone Number",
+                    placeholder: "Enter phone number",
+                  },
+                  {
+                    name: "addressLine",
+                    label: "House No. / Street / Area",
+                    placeholder: "Enter complete address",
+                  },
+                  {
+                    name: "landmark",
+                    label: "Landmark (Optional)",
+                    placeholder: "Nearby landmark",
+                  },
+                ].map((field) => (
+                  <div key={field.name}>
+                    <label className="mb-2 block text-sm font-medium text-docmed-muted">
+                      {field.label}
+                    </label>
+
+                    <input
+                      type="text"
+                      name={field.name}
+                      value={addressForm[field.name]}
+                      onChange={handleAddressChange}
+                      placeholder={field.placeholder}
+                      required={field.name !== "landmark"}
+                      className="w-full rounded-md border border-docmed-line bg-docmed-page px-4 py-3 text-sm text-docmed-ink outline-none placeholder:text-docmed-muted focus:border-docmed-primary"
+                    />
+                  </div>
+                ))}
+
+                {/* City and State */}
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  {["city", "state"].map((field) => (
+                    <div key={field}>
+                      <label className="mb-2 block text-sm font-medium capitalize text-docmed-muted">
+                        {field}
+                      </label>
+
+                      <input
+                        type="text"
+                        name={field}
+                        value={addressForm[field]}
+                        onChange={handleAddressChange}
+                        placeholder={`Enter ${field}`}
+                        required
+                        className="w-full rounded-md border border-docmed-line bg-docmed-page px-4 py-3 text-sm text-docmed-ink outline-none placeholder:text-docmed-muted focus:border-docmed-primary"
+                      />
+                    </div>
+                  ))}
+                </div>
+
+                {/* Pincode */}
+                <div>
+                  <label className="mb-2 block text-sm font-medium text-docmed-muted">
+                    Pincode
+                  </label>
+
+                  <input
+                    type="text"
+                    name="pincode"
+                    value={addressForm.pincode}
+                    onChange={handleAddressChange}
+                    placeholder="Enter 6-digit pincode"
+                    maxLength={6}
+                    pattern="[0-9]{6}"
+                    required
+                    className="w-full rounded-md border border-docmed-line bg-docmed-page px-4 py-3 text-sm text-docmed-ink outline-none placeholder:text-docmed-muted focus:border-docmed-primary"
+                  />
+                </div>
+
+                {/* Footer Buttons */}
+                <div className="flex flex-col-reverse gap-3 border-t border-docmed-line pt-5 sm:flex-row sm:justify-end">
+
+                  <button
+                    type="button"
+                    onClick={() => setShowAddressModal(false)}
+                    className="rounded-md border border-docmed-line px-5 py-3 text-sm font-semibold text-docmed-muted transition hover:bg-docmed-surface-low"
+                  >
+                    Cancel
+                  </button>
+
+                  <button
+                    type="submit"
+                    disabled={addressLoading}
+                    className="rounded-md bg-docmed-primary px-6 py-3 text-sm font-bold text-white transition hover:bg-docmed-primary-hover disabled:opacity-50"
+                  >
+                    {addressLoading
+                      ? "Saving..."
+                      : editingAddress
+                        ? "Update Address"
+                        : "Save Address"}
+                  </button>
+
+                </div>
+
+              </form>
+            </div>
+          </div>
+        )}
 
 
         {/* QUICK LINKS */}

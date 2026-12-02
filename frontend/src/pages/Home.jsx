@@ -342,26 +342,31 @@ function DoctorRow({ doc }) {
   );
 }
 
-const Product = async (req, res) => {
-  try {
-    const products = await api.get("/product/allproducts");
-
-    return res.status(200).json({
-      success: true,
-      count: products.data.length,
-      data: products.data,
-    });
-  } catch (error) {
-    return res.status(500).json({
-      success: false,
-      message: error.message,
-    });
-  }
-};
-
 // MAIN HOME PAGE
 export default function Home() {
   const [p, setP] = useState(0);
+  const [products, setProducts] = useState([]);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const fetchProducts = async () => {
+      try {
+        const { data } = await api.get("/product/allproducts");
+        if (!cancelled) {
+          setProducts(Array.isArray(data.data) ? data.data.slice(0, 5) : []);
+        }
+      } catch (error) {
+        console.error("Unable to load featured products:", error);
+      }
+    };
+
+    fetchProducts();
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     let raf = 0;
@@ -396,7 +401,7 @@ export default function Home() {
     };
   }, []);
 
- 
+
 
   return (
     <main className="relative bg-docmed-page font-['Manrope',system-ui,sans-serif] text-docmed-ink antialiased">
@@ -507,13 +512,23 @@ export default function Home() {
           <div className="mt-8 flex items-center justify-between">
             <h2 className="text-xl font-extrabold tracking-tight sm:text-2xl">
               Featured Products
-            </h2>     
+            </h2>
             <Link
               to="/medicines"
               className="text-sm font-bold text-docmed-primary underline underline-offset-4"
             >
               See all
             </Link>
+          </div>
+          <div>
+            <div className="flex flex-nowrap gap-4 overflow-x-auto overflow-y-hidden scroll-smooth scrollbar-none pb-4">
+              {products.map((product) => (
+                <div key={product._id} className="shrink-0 w-64">
+                  <ProductCard 
+                  product={product} />
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* DOCTORS AND STATS */}

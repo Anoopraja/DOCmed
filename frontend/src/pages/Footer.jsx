@@ -18,7 +18,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className=" bg-docmed-page text-docmed-ink">
+    <footer className="hidden lg:block bg-docmed-page text-docmed-ink">
 
       {/* TOP CTA */}
       
