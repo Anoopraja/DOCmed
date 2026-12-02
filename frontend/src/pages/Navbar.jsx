@@ -1,22 +1,14 @@
 
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import api from "../../api/api.js";
-import {
-  User,
-  Home,
-  Pill,
-  Stethoscope,
-  Ambulance,
-  Menu,
-  X,
-} from "lucide-react";
+import { User } from "lucide-react";
 import { useState, useEffect } from "react";
 
 const navItems = [
-  { label: "Home", to: "/", icon: Home },
-  { label: "Medicines", to: "/medicines", icon: Pill },
-  { label: "Doctors", to: "/doctors", icon: Stethoscope },
-  { label: "Emergency", to: "/emergency", icon: Ambulance },
+  { label: "Home", to: "/" },
+  { label: "Medicines", to: "/medicines" },
+  { label: "Doctors", to: "/doctors" },
+  { label: "Emergency", to: "/emergency" },
 ];
 
 const Navbar = () => {
@@ -35,23 +27,40 @@ const Navbar = () => {
 
     const getCurrentUser = async () => {
       try {
-        const paths = [
-          "/user/me",
-          "/shopowner/me",
-          "/admin/me",
-        ];
+        // Check normal user
+        try {
+          const { data } = await api.get("/user/me");
 
-        for (const path of paths) {
-          try {
-            const { data } = await api.get(path);
-
-            if (active && data.success) {
-              setUser(data.user);
-              return;
-            }
-          } catch (error) {
-            // Try next role
+          if (active && data.success) {
+            setUser(data.user);
+            return;
           }
+        } catch (error) {
+          // Continue to shopowner check
+        }
+
+        // Check shopowner
+        try {
+          const { data } = await api.get("/shopowner/me");
+
+          if (active && data.success) {
+            setUser(data.user);
+            return;
+          }
+        } catch (error) {
+          // Continue to admin check
+        }
+
+        // Check admin
+        try {
+          const { data } = await api.get("/admin/me");
+
+          if (active && data.success) {
+            setUser(data.user);
+            return;
+          }
+        } catch (error) {
+          // No authenticated user
         }
 
         if (active) {
@@ -95,6 +104,11 @@ const Navbar = () => {
           setCartCount(total);
         }
       } catch (error) {
+        console.error(
+          "Cart count error:",
+          error.response?.data || error.message
+        );
+
         if (active) setCartCount(0);
       }
     };
@@ -139,193 +153,149 @@ const Navbar = () => {
         ? "/adminprofile"
         : "/userprofile";
 
-  const isActive = (path) =>
-    path === "/"
-      ? location.pathname === "/"
-      : location.pathname.startsWith(path);
-
   return (
-    <>
-      {/* TOP NAVBAR */}
-      <header className="sticky top-0 z-50 border-b border-docmed-line bg-docmed-page/95 text-docmed-ink backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 md:px-10">
+    <header className="sticky top-0 z-50 border-b border-docmed-line bg-docmed-page/95 text-docmed-ink backdrop-blur-xl">
 
-          {/* LOGO */}
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 md:px-10">
+
+        {/* LOGO */}
+        <Link
+          to="/"
+          aria-label="DOCmed home"
+          className="flex shrink-0 items-center gap-2"
+          onClick={closeMenu}
+        >
+          <div className="flex h-10 w-10 items-center justify-center rounded-md bg-docmed-surface text-2xl font-bold text-docmed-ink">
+            +
+          </div>
+
+          <span className="text-xl font-bold tracking-tight">
+            DOC<span className="text-docmed-primary">med</span>
+          </span>
+        </Link>
+
+        {/* DESKTOP NAVIGATION */}
+        <nav
+          className="hidden items-center gap-8 text-sm text-docmed-muted md:flex"
+          aria-label="Primary navigation"
+        >
+          {navItems.map((item) => (
+            <Link
+              key={item.label}
+              to={item.to}
+              className="group relative transition hover:text-docmed-primary"
+            >
+              {item.label}
+
+              <span className="absolute -bottom-2 left-0 h-0.5 w-0 rounded-full bg-docmed-primary transition-all group-hover:w-full" />
+            </Link>
+          ))}
+        </nav>
+
+        {/* RIGHT ACTIONS */}
+        <div className="flex items-center gap-2 sm:gap-3">
+
+          {/* CART */}
           <Link
-            to="/"
-            onClick={closeMenu}
-            className="flex shrink-0 items-center gap-2"
+            to="/cart"
+            aria-label={`View cart with ${cartCount} items`}
+            className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-docmed-line text-docmed-muted transition hover:bg-docmed-surface-low hover:text-docmed-primary"
           >
-            <div className="flex h-10 w-10 items-center justify-center rounded-md bg-docmed-surface text-2xl font-bold">
-              +
-            </div>
+            <span className="text-xl">🛒</span>
 
-            <span className="text-xl font-bold tracking-tight">
-              DOC<span className="text-docmed-primary">med</span>
-            </span>
+            {cartCount > 0 && (
+              <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-docmed-primary px-1 text-[9px] font-bold text-white">
+                {cartCount}
+              </span>
+            )}
           </Link>
 
-          {/* RIGHT ACTIONS */}
-          <div className="flex items-center gap-3">
-
-            {/* CART */}
+          {/* PROFILE - BESIDE CART */}
+          {user && (
             <Link
-              to="/cart"
-              aria-label={`Cart with ${cartCount} items`}
-              className="relative flex h-10 w-10 items-center justify-center rounded-full border border-docmed-line text-xl transition hover:bg-docmed-surface-low hover:text-docmed-primary"
+              to={profileRoute}
+              aria-label="My Profile"
+              onClick={closeMenu}
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-docmed-primary/30 text-docmed-primary transition hover:bg-docmed-primary/10"
             >
-              🛒
-
-              {cartCount > 0 && (
-                <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-docmed-primary px-1 text-[9px] font-bold text-white">
-                  {cartCount}
-                </span>
-              )}
+              <User size={20} />
             </Link>
+          )}
 
-            {/* PROFILE */}
-            {user && (
+          {/* DESKTOP AUTH */}
+          {user ? (
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="hidden rounded-full border border-red-500/30 bg-red-500/10 px-5 py-2.5 text-sm font-semibold text-red-400 transition hover:bg-red-500 hover:text-white sm:block"
+            >
+              Logout
+            </button>
+          ) : (
+            <div className="hidden items-center gap-3 sm:flex">
               <Link
-                to={profileRoute}
-                aria-label="My Profile"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-docmed-primary/30 text-docmed-primary transition hover:bg-docmed-primary/10"
+                to="/login"
+                className="rounded-full border border-docmed-line px-5 py-2.5 text-sm font-semibold text-docmed-ink transition hover:border-docmed-primary hover:text-docmed-primary"
               >
-                <User size={20} />
+                Login
               </Link>
-            )}
 
-            {/* DESKTOP LOGIN / LOGOUT */}
-            <div className="hidden sm:block">
-              {user ? (
-                <button
-                  onClick={handleLogout}
-                  className="rounded-full border border-red-500/30 bg-red-500/10 px-5 py-2.5 text-sm font-semibold text-red-400 transition hover:bg-red-500 hover:text-white"
-                >
-                  Logout
-                </button>
-              ) : (
-                <div className="flex gap-3">
-                  <Link
-                    to="/login"
-                    className="rounded-full border border-docmed-line px-5 py-2.5 text-sm font-semibold"
-                  >
-                    Login
-                  </Link>
-
-                  <Link
-                    to="/register"
-                    className="rounded-full bg-docmed-primary px-5 py-2.5 text-sm font-semibold text-white"
-                  >
-                    Register
-                  </Link>
-                </div>
-              )}
+              <Link
+                to="/register"
+                className="rounded-full bg-docmed-primary px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-docmed-primary-hover"
+              >
+                Register
+              </Link>
             </div>
-          </div>
-        </div>
-      </header>
+          )}
 
-      {/* DESKTOP BOTTOM NAVIGATION */}
-      <nav className="fixed bottom-0 left-0 right-0 z-50 hidden border-t border-docmed-line bg-docmed-page/95 backdrop-blur-xl md:block">
-        <div className="mx-auto flex max-w-3xl items-center justify-around px-4 py-3">
-
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            const active = isActive(item.to);
-
-            return (
-              <Link
-                key={item.to}
-                to={item.to}
-                className={`flex flex-col items-center gap-1 text-xs font-medium transition ${
-                  active
-                    ? "text-docmed-primary"
-                    : "text-docmed-muted hover:text-docmed-primary"
-                }`}
-              >
-                <Icon size={21} />
-                {item.label}
-              </Link>
-            );
-          })}
-
+          {/* MOBILE MENU BUTTON */}
           <button
+            type="button"
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={menuOpen}
             onClick={() => setMenuOpen((open) => !open)}
-            className={`flex flex-col items-center gap-1 text-xs font-medium ${
-              menuOpen ? "text-docmed-primary" : "text-docmed-muted"
-            }`}
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-docmed-line text-xl text-docmed-muted transition hover:bg-docmed-surface-low md:hidden"
           >
-            {menuOpen ? <X size={21} /> : <Menu size={21} />}
-            Menu
+            {menuOpen ? "✕" : "☰"}
           </button>
+
         </div>
-      </nav>
+      </div>
 
-      {/* MOBILE BOTTOM NAVIGATION */}
-      <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-docmed-line bg-docmed-page/95 backdrop-blur-xl md:hidden">
-        <div className="flex items-center justify-around px-1 py-3">
-
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            const active = isActive(item.to);
-
-            return (
-              <Link
-                key={item.to}
-                to={item.to}
-                onClick={closeMenu}
-                className={`flex min-w-0 flex-col items-center gap-1 text-[10px] font-medium transition ${
-                  active
-                    ? "text-docmed-primary"
-                    : "text-docmed-muted"
-                }`}
-              >
-                <Icon size={21} />
-                {item.label}
-              </Link>
-            );
-          })}
-
-          <button
-            onClick={() => setMenuOpen((open) => !open)}
-            className={`flex flex-col items-center gap-1 text-[10px] font-medium ${
-              menuOpen ? "text-docmed-primary" : "text-docmed-muted"
-            }`}
-          >
-            {menuOpen ? <X size={21} /> : <Menu size={21} />}
-            Menu
-          </button>
-        </div>
-      </nav>
-
-      {/* MENU PANEL */}
+      {/* MOBILE NAVIGATION */}
       {menuOpen && (
-        <div className="fixed bottom-[65px] left-0 right-0 z-40 border-t border-docmed-line bg-docmed-page p-5 shadow-2xl">
-          <div className="mx-auto grid max-w-7xl grid-cols-2 gap-3">
+        <nav
+          className="border-t border-docmed-line bg-docmed-page px-5 py-4 md:hidden"
+          aria-label="Mobile navigation"
+        >
+          {navItems.map((item) => (
+            <Link
+              key={item.label}
+              to={item.to}
+              onClick={closeMenu}
+              className="block border-b border-docmed-line py-3 text-sm text-docmed-muted transition last:border-0 hover:text-docmed-primary"
+            >
+              {item.label}
+            </Link>
+          ))}
 
+          {/* MOBILE AUTH */}
+          <div className="grid grid-cols-2 gap-3 pt-5">
             {user ? (
-              <>
-                <Link
-                  to={profileRoute}
-                  onClick={closeMenu}
-                  className="rounded-lg border border-docmed-line p-3 text-center text-sm"
-                >
-                  My Profile
-                </Link>
-
-                <button
-                  onClick={handleLogout}
-                  className="rounded-lg bg-red-500/10 p-3 text-sm font-semibold text-red-400"
-                >
-                  Logout
-                </button>
-              </>
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="col-span-2 rounded-md bg-red-500/10 py-3 text-sm font-bold text-red-400 transition hover:bg-red-500 hover:text-white"
+              >
+                Logout
+              </button>
             ) : (
               <>
                 <Link
                   to="/login"
                   onClick={closeMenu}
-                  className="rounded-lg border border-docmed-line p-3 text-center text-sm"
+                  className="rounded-md border border-docmed-line py-3 text-center text-sm font-semibold hover:border-docmed-primary hover:text-docmed-primary"
                 >
                   Login
                 </Link>
@@ -333,16 +303,17 @@ const Navbar = () => {
                 <Link
                   to="/register"
                   onClick={closeMenu}
-                  className="rounded-lg bg-docmed-primary p-3 text-center text-sm font-semibold text-white"
+                  className="rounded-md bg-docmed-primary py-3 text-center text-sm font-bold text-white hover:bg-docmed-primary-hover"
                 >
                   Register
                 </Link>
               </>
             )}
           </div>
-        </div>
+        </nav>
       )}
-    </>
+
+    </header>
   );
 };
 
