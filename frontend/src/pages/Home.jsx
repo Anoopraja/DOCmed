@@ -348,8 +348,8 @@ const Product = async (req, res) => {
 
     return res.status(200).json({
       success: true,
-      count: products.length,
-      data: products,
+      count: products.data.length,
+      data: products.data,
     });
   } catch (error) {
     return res.status(500).json({
@@ -396,20 +396,7 @@ export default function Home() {
     };
   }, []);
 
-  // const [products, setProducts] = useState([]);
-
-  // useEffect(() => {
-  //   const fetchProducts = async () => {
-  //     try {
-  //       const response = await api.get("/product/allproducts");
-  //       setProducts(response.data.data ?? []);
-  //     }
-  //     catch (error) {
-  //       return console.error("Error fetching products:", error);
-  //     }
-  //   }
-  //   fetchProducts();
-  // }, []);
+ 
 
   return (
     <main className="relative bg-[#0B0F0E] font-['Manrope',system-ui,sans-serif] text-[#F5F7F5] antialiased">
