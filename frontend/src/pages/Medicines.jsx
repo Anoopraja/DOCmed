@@ -107,13 +107,13 @@ function Medicine() {
   const searchLoading = searchText.length >= 2 && !searchResponseMatches;
   const locallyFilteredMedicines = searchText
     ? medicines.filter((medicine) =>
-        [
-          medicine.name,
-          medicine.manufacturerName,
-          medicine.shortComposition1,
-          medicine.shortComposition2,
-        ].some((value) => value?.toLowerCase().includes(searchText))
-      )
+      [
+        medicine.name,
+        medicine.manufacturerName,
+        medicine.shortComposition1,
+        medicine.shortComposition2,
+      ].some((value) => value?.toLowerCase().includes(searchText))
+    )
     : medicines;
   const isShowingSearchResults = searchText.length >= 2 && searchResults !== null;
   const displayedMedicines = isShowingSearchResults
@@ -210,30 +210,30 @@ function Medicine() {
               </div>
             ) : (
 
-            <InfiniteScroll
-              dataLength={medicines.length}
-              next={() => fetchInitialMedicines(medicines.length)}
-              hasMore={hasMore}
-              loader={
-                <p className="col-span-full py-8 text-center text-docmed-muted">
-                  Loading more medicines...
-                </p>
-              }
-              endMessage={
-                <p className="col-span-full py-8 text-center text-docmed-muted">
-                  All medicines loaded.
-                </p>
-              }
-            >
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                {displayedMedicines.map((medicine, index) => (
-                  <Products
-                    key={`${medicine._id}-${index}`}
-                    product={medicine}
-                  />
-                ))}
-              </div>
-            </InfiniteScroll>
+              <InfiniteScroll
+                dataLength={medicines.length}
+                next={() => fetchInitialMedicines(medicines.length)}
+                hasMore={hasMore}
+                loader={
+                  <p className="col-span-full py-8 text-center text-docmed-muted">
+                    Loading more medicines...
+                  </p>
+                }
+                endMessage={
+                  <p className="col-span-full py-8 text-center text-docmed-muted">
+                    All medicines loaded.
+                  </p>
+                }
+              >
+                <div className="grid grid-cols-[repeat(auto-fit,minmax(160px,1fr))] gap-4 sm:gap-5">
+                  {displayedMedicines.map((medicine, index) => (
+                    <Products
+                      key={`${medicine._id}-${index}`}
+                      product={medicine}
+                    />
+                  ))}
+                </div>
+              </InfiniteScroll>
             )
 
           ) : (
