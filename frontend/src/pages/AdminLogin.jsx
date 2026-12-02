@@ -57,38 +57,38 @@ const AdminLogin = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#111920] flex items-center justify-center px-4 py-10">
+    <div className="min-h-screen bg-docmed-page flex items-center justify-center px-4 py-10">
 
       <div className="w-full max-w-md">
 
         {/* Logo */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-[#b5f36d] mb-4">
-            <ShieldCheck size={34} className="text-[#111920]" />
+          <div className="inline-flex items-center justify-center w-16 h-16 rounded-md bg-docmed-primary mb-4">
+            <ShieldCheck size={34} className="text-docmed-ink" />
           </div>
 
-          <h1 className="text-3xl font-bold text-white">
-            DOC<span className="text-[#b5f36d]">med</span>
+          <h1 className="text-3xl font-bold text-docmed-ink">
+            DOC<span className="text-docmed-primary">med</span>
           </h1>
 
-          <p className="text-gray-400 mt-2 text-sm">
+          <p className="text-docmed-muted mt-2 text-sm">
             Administration Portal
           </p>
         </div>
 
         {/* Login Card */}
-        <div className="bg-[#19232c] border border-white/10 rounded-2xl p-7 sm:p-9 shadow-2xl">
+        <div className="bg-docmed-surface border border-docmed-line rounded-md p-7 sm:p-9 shadow-2xl">
 
           <div className="mb-7">
-            <p className="text-[#b5f36d] text-xs font-semibold tracking-widest uppercase mb-2">
+            <p className="text-docmed-primary text-xs font-semibold tracking-widest uppercase mb-2">
               Secure Access
             </p>
 
-            <h2 className="text-2xl font-bold text-white">
+            <h2 className="text-2xl font-bold text-docmed-ink">
               Admin Login
             </h2>
 
-            <p className="text-gray-400 text-sm mt-2">
+            <p className="text-docmed-muted text-sm mt-2">
               Sign in to manage your DOCmed platform.
             </p>
           </div>
@@ -97,14 +97,14 @@ const AdminLogin = () => {
 
             {/* Email */}
             <div>
-              <label className="block text-sm text-gray-300 mb-2">
+              <label className="block text-sm text-docmed-muted mb-2">
                 Admin Email
               </label>
 
               <div className="relative">
                 <Mail
                   size={18}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"
+                  className="absolute left-4 top-1/2 -translate-y-1/2 text-docmed-muted"
                 />
 
                 <input
@@ -114,21 +114,21 @@ const AdminLogin = () => {
                   onChange={handleChange}
                   placeholder="admin@example.com"
                   required
-                  className="w-full bg-[#111920] border border-white/10 rounded-xl py-3.5 pl-12 pr-4 text-white outline-none focus:border-[#b5f36d] transition"
+                  className="w-full bg-docmed-page border border-docmed-line rounded-md py-3.5 pl-12 pr-4 text-docmed-ink outline-none focus:border-docmed-primary transition"
                 />
               </div>
             </div>
 
             {/* Password */}
             <div>
-              <label className="block text-sm text-gray-300 mb-2">
+              <label className="block text-sm text-docmed-muted mb-2">
                 Password
               </label>
 
               <div className="relative">
                 <LockKeyhole
                   size={18}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"
+                  className="absolute left-4 top-1/2 -translate-y-1/2 text-docmed-muted"
                 />
 
                 <input
@@ -138,13 +138,13 @@ const AdminLogin = () => {
                   onChange={handleChange}
                   placeholder="Enter your password"
                   required
-                  className="w-full bg-[#111920] border border-white/10 rounded-xl py-3.5 pl-12 pr-12 text-white outline-none focus:border-[#b5f36d] transition"
+                  className="w-full bg-docmed-page border border-docmed-line rounded-md py-3.5 pl-12 pr-12 text-docmed-ink outline-none focus:border-docmed-primary transition"
                 />
 
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#b5f36d]"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-docmed-muted hover:text-docmed-primary"
                 >
                   {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
@@ -153,7 +153,7 @@ const AdminLogin = () => {
 
             {/* Error */}
             {error && (
-              <p className="text-red-400 text-sm bg-red-500/10 border border-red-500/20 rounded-lg p-3">
+              <p className="text-red-400 text-sm bg-red-500/10 border border-red-500/20 rounded-md p-3">
                 {error}
               </p>
             )}
@@ -162,23 +162,23 @@ const AdminLogin = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-[#b5f36d] text-[#111920] font-bold py-3.5 rounded-xl hover:bg-[#c7ff80] transition disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full bg-docmed-primary text-white font-bold py-3.5 rounded-md hover:bg-docmed-primary-hover transition disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {loading ? "Signing in..." : "Sign In to Dashboard"}
             </button>
 
           </form>
 
-          <div className="mt-7 pt-5 border-t border-white/10 flex items-center justify-center gap-2">
-            <LockKeyhole size={14} className="text-[#b5f36d]" />
-            <p className="text-xs text-gray-500">
+          <div className="mt-7 pt-5 border-t border-docmed-line flex items-center justify-center gap-2">
+            <LockKeyhole size={14} className="text-docmed-primary" />
+            <p className="text-xs text-docmed-muted">
               Authorized administrators only
             </p>
           </div>
 
         </div>
 
-        <p className="text-center text-gray-600 text-xs mt-7">
+        <p className="text-center text-docmed-muted text-xs mt-7">
           © {new Date().getFullYear()} DOCmed. All rights reserved.
         </p>
 

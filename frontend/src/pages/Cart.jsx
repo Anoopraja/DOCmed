@@ -176,8 +176,8 @@ export default function Cart() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#090d0b] flex items-center justify-center text-white">
-        <p className="text-green-500 animate-pulse">
+      <div className="min-h-screen bg-docmed-page flex items-center justify-center text-docmed-ink">
+        <p className="text-docmed-success animate-pulse">
           Loading your cart...
         </p>
       </div>
@@ -189,13 +189,13 @@ export default function Cart() {
   // =========================
 
   return (
-    <div className="min-h-screen bg-[#090d0b] text-white px-4 sm:px-8 lg:px-16 py-10">
+    <div className="min-h-screen bg-docmed-page text-docmed-ink px-4 sm:px-8 lg:px-16 py-10">
 
       {/* HEADER */}
 
       <div className="max-w-7xl mx-auto mb-10">
 
-        <p className="text-green-500 text-sm font-semibold mb-2">
+        <p className="text-docmed-success text-sm font-semibold mb-2">
           DOCMED / YOUR CART
         </p>
 
@@ -203,17 +203,17 @@ export default function Cart() {
 
           <div>
             <h1 className="text-3xl sm:text-4xl font-bold">
-              Shopping <span className="text-green-500">Cart</span>
+              Shopping <span className="text-docmed-success">Cart</span>
             </h1>
 
-            <p className="text-gray-400 mt-2">
+            <p className="text-docmed-muted mt-2">
               Review your medicines before checkout.
             </p>
           </div>
 
           <Link
             to="/medicines"
-            className="flex items-center gap-2 text-orange-500 hover:text-orange-400 font-medium"
+            className="flex items-center gap-2 text-docmed-primary hover:text-docmed-primary font-medium"
           >
             <ShoppingBag size={19} />
             Continue Shopping
@@ -225,7 +225,7 @@ export default function Cart() {
       {/* ERROR */}
 
       {error && (
-        <div className="max-w-7xl mx-auto mb-6 rounded-xl bg-red-500/10 border border-red-500/20 p-4 text-red-400">
+        <div className="max-w-7xl mx-auto mb-6 rounded-md bg-red-500/10 border border-red-500/20 p-4 text-red-400">
           {error}
           <button
             onClick={getAllCartItems}
@@ -242,21 +242,21 @@ export default function Cart() {
 
         <div className="max-w-xl mx-auto text-center py-20">
 
-          <div className="w-24 h-24 rounded-full bg-[#17221b] flex items-center justify-center mx-auto mb-6">
-            <ShoppingCart size={42} className="text-green-500" />
+          <div className="w-24 h-24 rounded-full bg-docmed-surface flex items-center justify-center mx-auto mb-6">
+            <ShoppingCart size={42} className="text-docmed-success" />
           </div>
 
           <h2 className="text-2xl font-bold mb-3">
             Your cart is empty!
           </h2>
 
-          <p className="text-gray-400 mb-7">
+          <p className="text-docmed-muted mb-7">
             Looks like you haven't added any medicines yet.
           </p>
 
           <Link
             to="/medicines"
-            className="inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-black px-7 py-3 rounded-xl font-bold transition"
+            className="inline-flex items-center gap-2 bg-docmed-primary hover:bg-docmed-primary-hover text-white px-7 py-3 rounded-md font-bold transition"
           >
             Explore Medicines
             <ArrowRight size={18} />
@@ -276,7 +276,7 @@ export default function Cart() {
 
               <h2 className="text-xl font-semibold">
                 Your Items
-                <span className="text-gray-500 text-sm ml-2">
+                <span className="text-docmed-muted text-sm ml-2">
                   ({cart.length} products)
                 </span>
               </h2>
@@ -299,12 +299,12 @@ export default function Cart() {
               return (
                 <div
                   key={item._id}
-                  className="bg-[#121a15] border border-[#243329] rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row gap-5"
+                  className="bg-docmed-surface border border-docmed-line rounded-md p-4 sm:p-5 flex flex-col sm:flex-row gap-5"
                 >
 
                   {/* PRODUCT IMAGE */}
 
-                  <div className="w-full sm:w-32 h-32 shrink-0 bg-[#1c2820] rounded-xl overflow-hidden flex items-center justify-center">
+                  <div className="w-full sm:w-32 h-32 shrink-0 bg-docmed-surface rounded-md overflow-hidden flex items-center justify-center">
 
                     {product.image ? (
                       <img
@@ -315,7 +315,7 @@ export default function Cart() {
                     ) : (
                       <ShoppingBag
                         size={38}
-                        className="text-green-500"
+                        className="text-docmed-success"
                       />
                     )}
 
@@ -329,7 +329,7 @@ export default function Cart() {
 
                       <div>
 
-                        <p className="text-green-500 text-xs font-medium mb-1">
+                        <p className="text-docmed-success text-xs font-medium mb-1">
                           {product.type || "Medicine"}
                         </p>
 
@@ -337,12 +337,12 @@ export default function Cart() {
                           {product.name || "Medicine"}
                         </h3>
 
-                        <p className="text-gray-400 text-sm">
+                        <p className="text-docmed-muted text-sm">
                           Manufacturer: {" "}
-                          {product.manufacturerName || "N/A"}
+                          {product.manufacturer_name || "N/A"}
                         </p>
 
-                        <p className="text-gray-500 text-xs mt-1">
+                        <p className="text-docmed-muted text-xs mt-1">
                           {product.packSizeLabel || ""}
                         </p>
 
@@ -351,7 +351,7 @@ export default function Cart() {
                       <button
                         onClick={() => removeItem(item._id)}
                         disabled={actionLoading !== null}
-                        className="text-gray-500 hover:text-red-500 transition h-fit disabled:opacity-50"
+                        className="text-docmed-muted hover:text-red-500 transition h-fit disabled:opacity-50"
                         title="Remove item"
                       >
                         <Trash2 size={20} />
@@ -363,7 +363,7 @@ export default function Cart() {
 
                       {/* QUANTITY */}
 
-                      <div className="flex items-center gap-3 bg-[#202b23] rounded-lg p-1">
+                      <div className="flex items-center gap-3 bg-docmed-surface-low rounded-md p-1">
 
                         <button
                           onClick={() =>
@@ -373,7 +373,7 @@ export default function Cart() {
                             )
                           }
                           disabled={busy || actionLoading !== null || item.quantity <= 1}
-                          className="p-1.5 hover:text-orange-400 disabled:opacity-30"
+                          className="p-1.5 hover:text-docmed-primary disabled:opacity-30"
                         >
                           <Minus size={16} />
                         </button>
@@ -390,14 +390,14 @@ export default function Cart() {
                             )
                           }
                           disabled={busy || actionLoading !== null}
-                          className="p-1.5 text-green-500 hover:text-green-400 disabled:opacity-30"
+                          className="p-1.5 text-docmed-success hover:text-docmed-success disabled:opacity-30"
                         >
                           <Plus size={16} />
                         </button>
 
                       </div>
 
-                      <p className="text-xl font-bold text-white">
+                      <p className="text-xl font-bold text-docmed-ink">
                         ₹{(price * item.quantity).toFixed(2)}
                       </p>
 
@@ -411,9 +411,9 @@ export default function Cart() {
 
             {/* DELIVERY INFO */}
 
-            <div className="bg-[#121a15] border border-[#243329] rounded-xl p-5 flex gap-4 items-center">
+            <div className="bg-docmed-surface border border-docmed-line rounded-md p-5 flex gap-4 items-center">
 
-              <Truck className="text-orange-500 shrink-0" size={26} />
+              <Truck className="text-docmed-primary shrink-0" size={26} />
 
               <div>
                 <h3 className="font-semibold text-sm">
@@ -422,7 +422,7 @@ export default function Cart() {
                     : `Add ₹${(499 - subtotal).toFixed(2)} more for free delivery`}
                 </h3>
 
-                <p className="text-gray-400 text-xs mt-1">
+                <p className="text-docmed-muted text-xs mt-1">
                   Free delivery on orders above ₹499.
                 </p>
               </div>
@@ -435,7 +435,7 @@ export default function Cart() {
 
           <div className="lg:col-span-1">
 
-            <div className="bg-[#121a15] border border-[#243329] rounded-2xl p-6 sticky top-24">
+            <div className="bg-docmed-surface border border-docmed-line rounded-md p-6 sticky top-24">
 
               <h2 className="text-xl font-bold mb-6">
                 Order Summary
@@ -443,30 +443,30 @@ export default function Cart() {
 
               <div className="space-y-4 text-sm">
 
-                <div className="flex justify-between text-gray-400">
+                <div className="flex justify-between text-docmed-muted">
                   <span>Subtotal</span>
-                  <span className="text-white font-medium">
+                  <span className="text-docmed-ink font-medium">
                     ₹{subtotal.toFixed(2)}
                   </span>
                 </div>
 
-                <div className="flex justify-between text-gray-400">
+                <div className="flex justify-between text-docmed-muted">
                   <span>Delivery Fee</span>
-                  <span className={deliveryFee === 0 ? "text-green-500" : "text-white"}>
+                  <span className={deliveryFee === 0 ? "text-docmed-success" : "text-docmed-ink"}>
                     {deliveryFee === 0
                       ? "FREE"
                       : `₹${deliveryFee.toFixed(2)}`}
                   </span>
                 </div>
 
-                <div className="flex justify-between text-gray-400">
+                <div className="flex justify-between text-docmed-muted">
                   <span>Discount</span>
                   <span>₹0.00</span>
                 </div>
 
               </div>
 
-              <div className="border-t border-[#29372d] my-6" />
+              <div className="border-t border-docmed-line my-6" />
 
               <div className="flex justify-between items-center mb-7">
 
@@ -474,7 +474,7 @@ export default function Cart() {
                   Total Amount
                 </span>
 
-                <span className="text-2xl font-bold text-green-500">
+                <span className="text-2xl font-bold text-docmed-success">
                   ₹{total.toFixed(2)}
                 </span>
 
@@ -484,9 +484,9 @@ export default function Cart() {
 
               <div className="flex gap-2 mb-6">
 
-                <div className="flex-1 flex items-center gap-2 bg-[#202b23] rounded-lg px-3">
+                <div className="flex-1 flex items-center gap-2 bg-docmed-surface-low rounded-md px-3">
 
-                  <Tag size={17} className="text-orange-500" />
+                  <Tag size={17} className="text-docmed-primary" />
 
                   <input
                     type="text"
@@ -499,7 +499,7 @@ export default function Cart() {
                 <button
                   type="button"
                   disabled
-                  className="text-gray-500 font-semibold text-sm"
+                  className="text-docmed-muted font-semibold text-sm"
                   title="Coupon feature coming soon"
                 >
                   Apply
@@ -512,15 +512,15 @@ export default function Cart() {
               <button
                 onClick={() => navigate("/checkout")}
                 disabled={cart.length === 0 || actionLoading !== null}
-                className="w-full bg-green-500 hover:bg-green-600 text-black font-bold py-4 rounded-xl flex items-center justify-center gap-2 transition disabled:opacity-50"
+                className="w-full bg-docmed-primary hover:bg-docmed-primary-hover text-white font-bold py-4 rounded-md flex items-center justify-center gap-2 transition disabled:opacity-50"
               >
                 Proceed to Checkout
                 <ArrowRight size={19} />
               </button>
 
-              <div className="flex justify-center items-center gap-2 mt-5 text-gray-500 text-xs">
+              <div className="flex justify-center items-center gap-2 mt-5 text-docmed-muted text-xs">
 
-                <ShieldCheck size={16} className="text-green-500" />
+                <ShieldCheck size={16} className="text-docmed-success" />
 
                 Secure and safe checkout
 

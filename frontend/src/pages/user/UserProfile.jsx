@@ -197,9 +197,9 @@ const openEditAddress = (address) => {
   // Loading state
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#101713] flex flex-col items-center justify-center text-white">
-        <LoaderCircle className="w-10 h-10 text-[#b5f36d] animate-spin" />
-        <p className="mt-4 text-gray-400">Loading your profile...</p>
+      <div className="min-h-screen bg-docmed-page flex flex-col items-center justify-center text-docmed-ink">
+        <LoaderCircle className="w-10 h-10 text-docmed-primary animate-spin" />
+        <p className="mt-4 text-docmed-muted">Loading your profile...</p>
       </div>
     );
   }
@@ -207,21 +207,21 @@ const openEditAddress = (address) => {
   // Authentication error
   if (!user) {
     return (
-      <div className="min-h-screen bg-[#101713] flex items-center justify-center px-5">
-        <div className="max-w-md w-full rounded-3xl border border-white/10 bg-[#18231c] p-8 text-center">
-          <AlertCircle className="mx-auto h-12 w-12 text-orange-400" />
+      <div className="min-h-screen bg-docmed-page flex items-center justify-center px-5">
+        <div className="max-w-md w-full rounded-md border border-docmed-line bg-docmed-surface p-8 text-center">
+          <AlertCircle className="mx-auto h-12 w-12 text-docmed-primary" />
 
-          <h2 className="mt-4 text-2xl font-bold text-white">
+          <h2 className="mt-4 text-2xl font-bold text-docmed-ink">
             Profile unavailable
           </h2>
 
-          <p className="mt-3 text-sm text-gray-400">
+          <p className="mt-3 text-sm text-docmed-muted">
             {error || "Please login to view your profile."}
           </p>
 
           <Link
             to="/user/login"
-            className="mt-6 inline-flex items-center justify-center rounded-xl bg-[#b5f36d] px-6 py-3 font-bold text-[#152019] transition hover:bg-orange-400"
+            className="mt-6 inline-flex items-center justify-center rounded-md bg-docmed-primary px-6 py-3 font-bold text-white transition hover:bg-docmed-primary-hover"
           >
             Login to continue
           </Link>
@@ -249,16 +249,16 @@ const openEditAddress = (address) => {
       description: "Track and manage your orders",
       icon: Package,
       path: "/user/orders",
-      color: "text-[#b5f36d]",
-      bg: "bg-[#b5f36d]/10",
+      color: "text-docmed-primary",
+      bg: "bg-docmed-primary/10",
     },
     {
       title: "Wishlist",
       description: "Your saved medicines",
       icon: Heart,
       path: "/wishlist",
-      color: "text-orange-400",
-      bg: "bg-orange-400/10",
+      color: "text-docmed-primary",
+      bg: "bg-docmed-warning/10",
     },
     {
       title: "Shopping Cart",
@@ -271,12 +271,12 @@ const openEditAddress = (address) => {
   ];
 
   return (
-    <main className="min-h-screen bg-[#101713] px-4 py-10 text-white sm:px-6 lg:px-10">
+    <main className="min-h-screen bg-docmed-page px-4 py-10 text-docmed-ink sm:px-6 lg:px-10">
       <div className="mx-auto max-w-6xl">
 
         {/* HEADER */}
         <div className="mb-10">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#b5f36d]">
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-docmed-primary">
             DOCmed / Account
           </p>
 
@@ -284,14 +284,14 @@ const openEditAddress = (address) => {
             My Profile
           </h1>
 
-          <p className="mt-2 text-gray-400">
+          <p className="mt-2 text-docmed-muted">
             Manage your personal information and healthcare activities.
           </p>
         </div>
 
         {/* SUCCESS MESSAGE */}
         {success && (
-          <div className="mb-6 flex items-center gap-3 rounded-xl border border-green-500/20 bg-green-500/10 p-4 text-green-400">
+          <div className="mb-6 flex items-center gap-3 rounded-md border border-docmed-success/20 bg-docmed-primary/10 p-4 text-docmed-success">
             <CheckCircle size={20} />
             <p className="text-sm">{success}</p>
 
@@ -307,7 +307,7 @@ const openEditAddress = (address) => {
 
         {/* ERROR MESSAGE */}
         {error && (
-          <div className="mb-6 flex items-center gap-3 rounded-xl border border-red-500/20 bg-red-500/10 p-4 text-red-400">
+          <div className="mb-6 flex items-center gap-3 rounded-md border border-red-500/20 bg-red-500/10 p-4 text-red-400">
             <AlertCircle size={20} />
             <p className="text-sm">{error}</p>
 
@@ -322,7 +322,7 @@ const openEditAddress = (address) => {
         )}
 
         {/* PROFILE CARD */}
-        <section className="overflow-hidden rounded-3xl border border-white/10 bg-[#18231c]">
+        <section className="overflow-hidden rounded-md border border-docmed-line bg-docmed-surface">
 
           {/* COVER */}
           <div className="h-36 bg-gradient-to-r from-[#263c2d] via-[#334a32] to-[#b5f36d]/30 sm:h-48" />
@@ -335,7 +335,7 @@ const openEditAddress = (address) => {
               <div className="flex flex-col gap-4 sm:flex-row sm:items-end">
 
                 {/* PROFILE IMAGE */}
-                <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-2xl border-4 border-[#18231c] bg-[#b5f36d] text-4xl font-bold text-[#152019] sm:h-28 sm:w-28">
+                <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-md border-4 border-docmed-line bg-docmed-primary text-4xl font-bold text-white sm:h-28 sm:w-28">
                   {user.profileImage ? (
                     <img
                       src={user.profileImage}
@@ -352,11 +352,11 @@ const openEditAddress = (address) => {
                     {fullName}
                   </h2>
 
-                  <p className="mt-1 text-sm text-gray-400">
+                  <p className="mt-1 text-sm text-docmed-muted">
                     {email}
                   </p>
 
-                  <span className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-[#b5f36d]/20 bg-[#b5f36d]/10 px-3 py-1 text-xs font-semibold text-[#b5f36d]">
+                  <span className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-docmed-primary/20 bg-docmed-primary/10 px-3 py-1 text-xs font-semibold text-docmed-primary">
                     <ShieldCheck size={14} />
                     user Account
                   </span>
@@ -373,7 +373,7 @@ const openEditAddress = (address) => {
                     setError("");
                     setSuccess("");
                   }}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#b5f36d] px-5 py-3 text-sm font-semibold text-[#152019] transition hover:bg-orange-400"
+                  className="inline-flex items-center justify-center gap-2 rounded-md bg-docmed-primary px-5 py-3 text-sm font-semibold text-white transition hover:bg-docmed-primary-hover"
                 >
                   <Pencil size={17} />
                   Edit Profile
@@ -382,7 +382,7 @@ const openEditAddress = (address) => {
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-red-500/30 bg-red-500/10 px-5 py-3 text-sm font-semibold text-red-400 transition hover:bg-red-500 hover:text-white"
+                  className="inline-flex items-center justify-center gap-2 rounded-md border border-red-500/30 bg-red-500/10 px-5 py-3 text-sm font-semibold text-red-400 transition hover:bg-red-500 hover:text-white"
                 >
                   <LogOut size={17} />
                   Logout
@@ -399,7 +399,7 @@ const openEditAddress = (address) => {
               Personal Information
             </h2>
 
-            <p className="mt-1 text-sm text-gray-400">
+            <p className="mt-1 text-sm text-docmed-muted">
               Your registered account details.
             </p>
           </div>
@@ -408,13 +408,13 @@ const openEditAddress = (address) => {
             /* EDIT PROFILE FORM */
             <form
               onSubmit={UpdateUser}
-              className="space-y-5 rounded-2xl border border-white/10 bg-[#18231c] p-6 sm:p-8"
+              className="space-y-5 rounded-md border border-docmed-line bg-docmed-surface p-6 sm:p-8"
             >
               <div className="grid gap-5 sm:grid-cols-2">
 
                 {/* USERNAME */}
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-gray-300">
+                  <label className="mb-2 block text-sm font-medium text-docmed-muted">
                     Username
                   </label>
 
@@ -425,13 +425,13 @@ const openEditAddress = (address) => {
                     onChange={handleChange}
                     placeholder="Enter your username"
                     required
-                    className="w-full rounded-xl border border-white/10 bg-[#101713] px-4 py-3 text-white outline-none transition focus:border-[#b5f36d]"
+                    className="w-full rounded-md border border-docmed-line bg-docmed-page px-4 py-3 text-docmed-ink outline-none transition focus:border-docmed-primary"
                   />
                 </div>
 
                 {/* GMAIL */}
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-gray-300">
+                  <label className="mb-2 block text-sm font-medium text-docmed-muted">
                     Email Address
                   </label>
 
@@ -442,13 +442,13 @@ const openEditAddress = (address) => {
                     onChange={handleChange}
                     placeholder="Enter your email"
                     required
-                    className="w-full rounded-xl border border-white/10 bg-[#101713] px-4 py-3 text-white outline-none transition focus:border-[#b5f36d]"
+                    className="w-full rounded-md border border-docmed-line bg-docmed-page px-4 py-3 text-docmed-ink outline-none transition focus:border-docmed-primary"
                   />
                 </div>
 
                 {/* PHONE */}
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-gray-300">
+                  <label className="mb-2 block text-sm font-medium text-docmed-muted">
                     Phone Number
                   </label>
 
@@ -458,13 +458,13 @@ const openEditAddress = (address) => {
                     value={formData.phone}
                     onChange={handleChange}
                     placeholder="Enter your phone number"
-                    className="w-full rounded-xl border border-white/10 bg-[#101713] px-4 py-3 text-white outline-none transition focus:border-[#b5f36d]"
+                    className="w-full rounded-md border border-docmed-line bg-docmed-page px-4 py-3 text-docmed-ink outline-none transition focus:border-docmed-primary"
                   />
                 </div>
 
                 {/* PROFILE IMAGE */}
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-gray-300">
+                  <label className="mb-2 block text-sm font-medium text-docmed-muted">
                     Profile Image URL
                   </label>
 
@@ -474,7 +474,7 @@ const openEditAddress = (address) => {
                     value={formData.profileImage}
                     onChange={handleChange}
                     placeholder="https://example.com/image.jpg"
-                    className="w-full rounded-xl border border-white/10 bg-[#101713] px-4 py-3 text-white outline-none transition focus:border-[#b5f36d]"
+                    className="w-full rounded-md border border-docmed-line bg-docmed-page px-4 py-3 text-docmed-ink outline-none transition focus:border-docmed-primary"
                   />
                 </div>
               </div>
@@ -485,20 +485,20 @@ const openEditAddress = (address) => {
                   <img
                     src={formData.profileImage}
                     alt="Profile preview"
-                    className="h-16 w-16 rounded-xl border border-white/10 object-cover"
+                    className="h-16 w-16 rounded-md border border-docmed-line object-cover"
                   />
-                  <p className="text-sm text-gray-400">
+                  <p className="text-sm text-docmed-muted">
                     Profile image preview
                   </p>
                 </div>
               )}
 
               {/* FORM ACTIONS */}
-              <div className="flex flex-wrap gap-3 border-t border-white/10 pt-5">
+              <div className="flex flex-wrap gap-3 border-t border-docmed-line pt-5">
                 <button
                   type="submit"
                   disabled={updating}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#b5f36d] px-6 py-3 font-bold text-[#152019] transition hover:bg-orange-400 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="inline-flex items-center gap-2 rounded-md bg-docmed-primary px-6 py-3 font-bold text-white transition hover:bg-docmed-primary-hover disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {updating ? (
                     <LoaderCircle size={18} className="animate-spin" />
@@ -513,7 +513,7 @@ const openEditAddress = (address) => {
                   type="button"
                   onClick={handleCancel}
                   disabled={updating}
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/20 px-6 py-3 font-semibold text-white transition hover:bg-white/10"
+                  className="inline-flex items-center gap-2 rounded-md border border-docmed-line px-6 py-3 font-semibold text-docmed-ink transition hover:bg-docmed-surface-low"
                 >
                   <X size={18} />
                   Cancel
@@ -525,14 +525,14 @@ const openEditAddress = (address) => {
             <div className="grid gap-4 sm:grid-cols-2">
 
               {/* NAME */}
-              <div className="rounded-2xl border border-white/10 bg-[#18231c] p-5">
+              <div className="rounded-md border border-docmed-line bg-docmed-surface p-5">
                 <div className="flex items-center gap-3">
-                  <div className="rounded-xl bg-[#b5f36d]/10 p-3 text-[#b5f36d]">
+                  <div className="rounded-md bg-docmed-primary/10 p-3 text-docmed-primary">
                     <UserRound size={20} />
                   </div>
 
                   <div>
-                    <p className="text-xs text-gray-400">
+                    <p className="text-xs text-docmed-muted">
                       Full Name
                     </p>
                     <p className="mt-1 font-semibold">
@@ -543,14 +543,14 @@ const openEditAddress = (address) => {
               </div>
 
               {/* EMAIL */}
-              <div className="rounded-2xl border border-white/10 bg-[#18231c] p-5">
+              <div className="rounded-md border border-docmed-line bg-docmed-surface p-5">
                 <div className="flex items-center gap-3">
-                  <div className="rounded-xl bg-orange-400/10 p-3 text-orange-400">
+                  <div className="rounded-md bg-docmed-warning/10 p-3 text-docmed-primary">
                     <Mail size={20} />
                   </div>
 
                   <div className="min-w-0">
-                    <p className="text-xs text-gray-400">
+                    <p className="text-xs text-docmed-muted">
                       Email Address
                     </p>
                     <p className="mt-1 break-all font-semibold">
@@ -561,14 +561,14 @@ const openEditAddress = (address) => {
               </div>
 
               {/* PHONE */}
-              <div className="rounded-2xl border border-white/10 bg-[#18231c] p-5">
+              <div className="rounded-md border border-docmed-line bg-docmed-surface p-5">
                 <div className="flex items-center gap-3">
-                  <div className="rounded-xl bg-blue-400/10 p-3 text-blue-400">
+                  <div className="rounded-md bg-blue-400/10 p-3 text-blue-400">
                     <Phone size={20} />
                   </div>
 
                   <div>
-                    <p className="text-xs text-gray-400">
+                    <p className="text-xs text-docmed-muted">
                       Phone Number
                     </p>
                     <p className="mt-1 font-semibold">
@@ -579,14 +579,14 @@ const openEditAddress = (address) => {
               </div>
 
               {/* JOINED DATE */}
-              {/* <div className="rounded-2xl border border-white/10 bg-[#18231c] p-5">
+              {/* <div className="rounded-md border border-docmed-line bg-docmed-surface p-5">
                 <div className="flex items-center gap-3">
-                  <div className="rounded-xl bg-purple-400/10 p-3 text-purple-400">
+                  <div className="rounded-md bg-purple-400/10 p-3 text-purple-400">
                     <CalendarDays size={20} />
                   </div>
 
                   <div>
-                    <p className="text-xs text-gray-400">
+                    <p className="text-xs text-docmed-muted">
                       Member Since
                     </p>
                     <p className="mt-1 font-semibold">
@@ -607,17 +607,17 @@ const openEditAddress = (address) => {
   {/* Header */}
   <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
     <div>
-      <h2 className="text-xl font-bold text-white">
+      <h2 className="text-xl font-bold text-docmed-ink">
         My Addresses
       </h2>
-      <p className="mt-1 text-sm text-gray-400">
+      <p className="mt-1 text-sm text-docmed-muted">
         Manage your saved delivery addresses.
       </p>
     </div>
 
     <button
       onClick={openAddAddress}
-      className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#b5f36d] px-5 py-3 text-sm font-bold text-[#152019] transition hover:bg-[#a5e45c]"
+      className="inline-flex items-center justify-center gap-2 rounded-md bg-docmed-primary px-5 py-3 text-sm font-bold text-white transition hover:bg-docmed-primary-hover"
     >
       <Plus size={18} />
       Add Address
@@ -626,23 +626,23 @@ const openEditAddress = (address) => {
 
   {/* Address List */}
   {addresses.length === 0 ? (
-    <div className="rounded-2xl border border-dashed border-white/15 bg-[#18231c] px-5 py-12 text-center">
+    <div className="rounded-md border border-dashed border-docmed-line bg-docmed-surface px-5 py-12 text-center">
 
-      <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#b5f36d]/10 text-[#b5f36d]">
+      <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-docmed-primary/10 text-docmed-primary">
         <MapPin size={26} />
       </div>
 
-      <h3 className="font-semibold text-white">
+      <h3 className="font-semibold text-docmed-ink">
         No saved addresses
       </h3>
 
-      <p className="mt-2 text-sm text-gray-400">
+      <p className="mt-2 text-sm text-docmed-muted">
         Add your delivery address to make checkout easier.
       </p>
 
       <button
         onClick={openAddAddress}
-        className="mt-5 rounded-xl bg-[#b5f36d] px-5 py-3 text-sm font-bold text-[#152019]"
+        className="mt-5 rounded-md bg-docmed-primary px-5 py-3 text-sm font-bold text-white"
       >
         Add Your First Address
       </button>
@@ -653,21 +653,21 @@ const openEditAddress = (address) => {
       {addresses.map((address) => (
         <article
           key={address._id}
-          className="rounded-2xl border border-white/10 bg-[#18231c] p-5 transition hover:border-[#b5f36d]/40"
+          className="rounded-md border border-docmed-line bg-docmed-surface p-5 transition hover:border-docmed-primary/40"
         >
 
           <div className="flex items-start justify-between gap-3">
 
             <div className="flex items-center gap-3">
-              <div className="rounded-xl bg-[#b5f36d]/10 p-3 text-[#b5f36d]">
+              <div className="rounded-md bg-docmed-primary/10 p-3 text-docmed-primary">
                 <MapPin size={21} />
               </div>
 
               <div>
-                <h3 className="font-semibold text-white">
+                <h3 className="font-semibold text-docmed-ink">
                   {address.addressType || "Home"}
                 </h3>
-                <p className="text-xs text-gray-400">
+                <p className="text-xs text-docmed-muted">
                   {address.fullName}
                 </p>
               </div>
@@ -676,7 +676,7 @@ const openEditAddress = (address) => {
             <div className="flex gap-2">
               <button
                 onClick={() => openEditAddress(address)}
-                className="rounded-lg border border-white/10 p-2 text-gray-300 transition hover:border-[#b5f36d] hover:text-[#b5f36d]"
+                className="rounded-md border border-docmed-line p-2 text-docmed-muted transition hover:border-docmed-primary hover:text-docmed-primary"
                 title="Edit address"
               >
                 <Pencil size={16} />
@@ -684,7 +684,7 @@ const openEditAddress = (address) => {
 
               <button
                 onClick={() => deleteAddress(address._id)}
-                className="rounded-lg border border-white/10 p-2 text-gray-300 transition hover:border-red-500 hover:text-red-400"
+                className="rounded-md border border-docmed-line p-2 text-docmed-muted transition hover:border-red-500 hover:text-red-400"
                 title="Delete address"
               >
                 <Trash2 size={16} />
@@ -693,7 +693,7 @@ const openEditAddress = (address) => {
 
           </div>
 
-          <div className="mt-5 space-y-2 text-sm text-gray-300">
+          <div className="mt-5 space-y-2 text-sm text-docmed-muted">
             <p>{address.addressLine}</p>
 
             <p>
@@ -701,12 +701,12 @@ const openEditAddress = (address) => {
             </p>
 
             {address.landmark && (
-              <p className="text-gray-400">
+              <p className="text-docmed-muted">
                 Landmark: {address.landmark}
               </p>
             )}
 
-            <p className="pt-2 text-gray-400">
+            <p className="pt-2 text-docmed-muted">
               Phone: {address.phone}
             </p>
           </div>
@@ -726,18 +726,18 @@ const openEditAddress = (address) => {
   >
 
     <div
-      className="relative max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-white/10 bg-[#18231c] p-6 shadow-2xl"
+      className="relative max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-md border border-docmed-line bg-docmed-surface p-6 shadow-2xl"
       onClick={(e) => e.stopPropagation()}
     >
 
       {/* Modal Header */}
       <div className="mb-6 flex items-center justify-between">
         <div>
-          <h2 className="text-xl font-bold text-white">
+          <h2 className="text-xl font-bold text-docmed-ink">
             {editingAddress ? "Edit Address" : "Add New Address"}
           </h2>
 
-          <p className="mt-1 text-sm text-gray-400">
+          <p className="mt-1 text-sm text-docmed-muted">
             Enter your delivery details.
           </p>
         </div>
@@ -745,7 +745,7 @@ const openEditAddress = (address) => {
         <button
           type="button"
           onClick={() => setShowAddressModal(false)}
-          className="rounded-lg border border-white/10 p-2 text-gray-400 transition hover:text-white"
+          className="rounded-md border border-docmed-line p-2 text-docmed-muted transition hover:text-white"
         >
           <X size={20} />
         </button>
@@ -756,7 +756,7 @@ const openEditAddress = (address) => {
 
         {/* Address Type */}
         <div>
-          <label className="mb-2 block text-sm font-medium text-gray-300">
+          <label className="mb-2 block text-sm font-medium text-docmed-muted">
             Address Type
           </label>
 
@@ -771,10 +771,10 @@ const openEditAddress = (address) => {
                     addressType: type,
                   }))
                 }
-                className={`rounded-xl border px-4 py-3 text-sm font-semibold transition ${
+                className={`rounded-md border px-4 py-3 text-sm font-semibold transition ${
                   addressForm.addressType === type
-                    ? "border-[#b5f36d] bg-[#b5f36d]/10 text-[#b5f36d]"
-                    : "border-white/10 text-gray-400 hover:border-white/30"
+                    ? "border-docmed-primary bg-docmed-primary/10 text-docmed-primary"
+                    : "border-docmed-line text-docmed-muted hover:border-docmed-line"
                 }`}
               >
                 {type}
@@ -807,7 +807,7 @@ const openEditAddress = (address) => {
           },
         ].map((field) => (
           <div key={field.name}>
-            <label className="mb-2 block text-sm font-medium text-gray-300">
+            <label className="mb-2 block text-sm font-medium text-docmed-muted">
               {field.label}
             </label>
 
@@ -818,7 +818,7 @@ const openEditAddress = (address) => {
               onChange={handleAddressChange}
               placeholder={field.placeholder}
               required={field.name !== "landmark"}
-              className="w-full rounded-xl border border-white/10 bg-[#101713] px-4 py-3 text-sm text-white outline-none placeholder:text-gray-500 focus:border-[#b5f36d]"
+              className="w-full rounded-md border border-docmed-line bg-docmed-page px-4 py-3 text-sm text-docmed-ink outline-none placeholder:text-docmed-muted focus:border-docmed-primary"
             />
           </div>
         ))}
@@ -827,7 +827,7 @@ const openEditAddress = (address) => {
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {["city", "state"].map((field) => (
             <div key={field}>
-              <label className="mb-2 block text-sm font-medium capitalize text-gray-300">
+              <label className="mb-2 block text-sm font-medium capitalize text-docmed-muted">
                 {field}
               </label>
 
@@ -838,7 +838,7 @@ const openEditAddress = (address) => {
                 onChange={handleAddressChange}
                 placeholder={`Enter ${field}`}
                 required
-                className="w-full rounded-xl border border-white/10 bg-[#101713] px-4 py-3 text-sm text-white outline-none placeholder:text-gray-500 focus:border-[#b5f36d]"
+                className="w-full rounded-md border border-docmed-line bg-docmed-page px-4 py-3 text-sm text-docmed-ink outline-none placeholder:text-docmed-muted focus:border-docmed-primary"
               />
             </div>
           ))}
@@ -846,7 +846,7 @@ const openEditAddress = (address) => {
 
         {/* Pincode */}
         <div>
-          <label className="mb-2 block text-sm font-medium text-gray-300">
+          <label className="mb-2 block text-sm font-medium text-docmed-muted">
             Pincode
           </label>
 
@@ -859,17 +859,17 @@ const openEditAddress = (address) => {
             maxLength={6}
             pattern="[0-9]{6}"
             required
-            className="w-full rounded-xl border border-white/10 bg-[#101713] px-4 py-3 text-sm text-white outline-none placeholder:text-gray-500 focus:border-[#b5f36d]"
+            className="w-full rounded-md border border-docmed-line bg-docmed-page px-4 py-3 text-sm text-docmed-ink outline-none placeholder:text-docmed-muted focus:border-docmed-primary"
           />
         </div>
 
         {/* Footer Buttons */}
-        <div className="flex flex-col-reverse gap-3 border-t border-white/10 pt-5 sm:flex-row sm:justify-end">
+        <div className="flex flex-col-reverse gap-3 border-t border-docmed-line pt-5 sm:flex-row sm:justify-end">
 
           <button
             type="button"
             onClick={() => setShowAddressModal(false)}
-            className="rounded-xl border border-white/10 px-5 py-3 text-sm font-semibold text-gray-300 transition hover:bg-white/5"
+            className="rounded-md border border-docmed-line px-5 py-3 text-sm font-semibold text-docmed-muted transition hover:bg-docmed-surface-low"
           >
             Cancel
           </button>
@@ -877,7 +877,7 @@ const openEditAddress = (address) => {
           <button
             type="submit"
             disabled={addressLoading}
-            className="rounded-xl bg-[#b5f36d] px-6 py-3 text-sm font-bold text-[#152019] transition hover:bg-[#a5e45c] disabled:opacity-50"
+            className="rounded-md bg-docmed-primary px-6 py-3 text-sm font-bold text-white transition hover:bg-docmed-primary-hover disabled:opacity-50"
           >
             {addressLoading
               ? "Saving..."
@@ -901,7 +901,7 @@ const openEditAddress = (address) => {
               Your Activities
             </h2>
 
-            <p className="mt-1 text-sm text-gray-400">
+            <p className="mt-1 text-sm text-docmed-muted">
               Quickly access your DOCmed activities.
             </p>
           </div>
@@ -914,16 +914,16 @@ const openEditAddress = (address) => {
                 <Link
                   key={item.title}
                   to={item.path}
-                  className="group rounded-2xl border border-white/10 bg-[#18231c] p-5 transition hover:-translate-y-1 hover:border-[#b5f36d]/40"
+                  className="group rounded-md border border-docmed-line bg-docmed-surface p-5 transition hover:-translate-y-1 hover:border-docmed-primary/40"
                 >
                   <div className="flex items-center justify-between">
-                    <div className={`rounded-xl p-3 ${item.bg} ${item.color}`}>
+                    <div className={`rounded-md p-3 ${item.bg} ${item.color}`}>
                       <Icon size={23} />
                     </div>
 
                     <ArrowRight
                       size={20}
-                      className="text-gray-500 transition group-hover:translate-x-1 group-hover:text-[#b5f36d]"
+                      className="text-docmed-muted transition group-hover:translate-x-1 group-hover:text-docmed-primary"
                     />
                   </div>
 
@@ -931,7 +931,7 @@ const openEditAddress = (address) => {
                     {item.title}
                   </h3>
 
-                  <p className="mt-2 text-sm text-gray-400">
+                  <p className="mt-2 text-sm text-docmed-muted">
                     {item.description}
                   </p>
                 </Link>
@@ -941,20 +941,20 @@ const openEditAddress = (address) => {
         </section>
 
         {/* FOOTER */}
-        <div className="mt-10 flex flex-col items-center justify-between gap-4 rounded-2xl border border-[#b5f36d]/20 bg-[#b5f36d]/5 p-6 sm:flex-row">
+        <div className="mt-10 flex flex-col items-center justify-between gap-4 rounded-md border border-docmed-primary/20 bg-docmed-primary/5 p-6 sm:flex-row">
           <div>
-            <h3 className="font-bold text-[#b5f36d]">
+            <h3 className="font-bold text-docmed-primary">
               Your Health, Our Priority
             </h3>
 
-            <p className="mt-1 text-sm text-gray-400">
+            <p className="mt-1 text-sm text-docmed-muted">
               Explore medicines and healthcare services with DOCmed.
             </p>
           </div>
 
           <Link
             to="/medicines"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#b5f36d] px-5 py-3 text-sm font-bold text-[#152019] transition hover:bg-orange-400"
+            className="inline-flex items-center gap-2 rounded-md bg-docmed-primary px-5 py-3 text-sm font-bold text-white transition hover:bg-docmed-primary-hover"
           >
             Explore Medicines
             <ArrowRight size={17} />

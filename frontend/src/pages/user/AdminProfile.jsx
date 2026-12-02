@@ -96,7 +96,7 @@ const AdminProfile = () => {
     try {
       await api.post("/admin/logout");
       setAdmin(null);
-      navigate("/admin/login");
+      navigate("/login");
     } catch (err) {
       setError(
         err.response?.data?.message || "Unable to logout."
@@ -125,16 +125,16 @@ const AdminProfile = () => {
       title: "Total Orders",
       value: stats.orders,
       icon: ShoppingBag,
-      color: "text-orange-400",
-      bg: "bg-orange-400/10",
+      color: "text-docmed-primary",
+      bg: "bg-docmed-warning/10",
       path: "/admin/orders",
     },
     {
       title: "Medicines",
       value: stats.medicines,
       icon: Pill,
-      color: "text-[#b5f36d]",
-      bg: "bg-[#b5f36d]/10",
+      color: "text-docmed-primary",
+      bg: "bg-docmed-primary/10",
       path: "/admin/medicines",
     },
   ];
@@ -144,13 +144,13 @@ const AdminProfile = () => {
       title: "Pending Orders",
       value: stats.pending,
       icon: Clock,
-      color: "text-orange-400",
+      color: "text-docmed-primary",
     },
     {
       title: "Accepted Orders",
       value: stats.accepted,
       icon: CheckCircle,
-      color: "text-[#b5f36d]",
+      color: "text-docmed-primary",
     },
     {
       title: "Rejected Orders",
@@ -195,9 +195,9 @@ const AdminProfile = () => {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#101713] text-white">
-        <LoaderCircle className="h-10 w-10 animate-spin text-[#b5f36d]" />
-        <p className="mt-4 text-sm text-gray-400">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-docmed-page text-docmed-ink">
+        <LoaderCircle className="h-10 w-10 animate-spin text-docmed-primary" />
+        <p className="mt-4 text-sm text-docmed-muted">
           Loading admin dashboard...
         </p>
       </div>
@@ -206,21 +206,21 @@ const AdminProfile = () => {
 
   if (!admin) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#101713] px-5 text-white">
-        <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#1b211e] p-8 text-center">
+      <div className="flex min-h-screen items-center justify-center bg-docmed-page px-5 text-docmed-ink">
+        <div className="w-full max-w-md rounded-md border border-docmed-line bg-docmed-surface p-8 text-center">
           <AlertCircle className="mx-auto h-12 w-12 text-red-400" />
 
           <h2 className="mt-4 text-2xl font-bold">
             Admin Profile Unavailable
           </h2>
 
-          <p className="mt-3 text-sm text-gray-400">
+          <p className="mt-3 text-sm text-docmed-muted">
             {error || "Please login with your admin account."}
           </p>
 
           <Link
             to="/admin/login"
-            className="mt-6 inline-flex rounded-xl bg-[#b5f36d] px-6 py-3 font-bold text-[#152019] hover:bg-orange-400"
+            className="mt-6 inline-flex rounded-md bg-docmed-primary px-6 py-3 font-bold text-white hover:bg-docmed-primary-hover"
           >
             Admin Login
           </Link>
@@ -230,13 +230,13 @@ const AdminProfile = () => {
   }
 
   return (
-    <main className="min-h-screen bg-[#101713] px-4 py-8 text-white sm:px-6 lg:px-10">
+    <main className="min-h-screen bg-docmed-page px-4 py-8 text-docmed-ink sm:px-6 lg:px-10">
       <div className="mx-auto max-w-7xl">
 
         {/* HEADER */}
         <header className="mb-10 flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
           <div>
-            <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-[#b5f36d]">
+            <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-docmed-primary">
               <ShieldCheck size={18} />
               DOCmed Administration
             </div>
@@ -245,7 +245,7 @@ const AdminProfile = () => {
               Admin Dashboard
             </h1>
 
-            <p className="mt-2 text-sm text-gray-400">
+            <p className="mt-2 text-sm text-docmed-muted">
               Monitor and manage your healthcare platform.
             </p>
           </div>
@@ -253,7 +253,7 @@ const AdminProfile = () => {
           <div className="flex flex-wrap gap-3">
             <button
               onClick={fetchDashboard}
-              className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-[#1b211e] px-4 py-3 text-sm font-semibold text-gray-300 transition hover:text-[#b5f36d]"
+              className="inline-flex items-center gap-2 rounded-md border border-docmed-line bg-docmed-surface px-4 py-3 text-sm font-semibold text-docmed-muted transition hover:text-docmed-primary"
             >
               <RefreshCw size={17} />
               Refresh
@@ -261,7 +261,7 @@ const AdminProfile = () => {
 
             <button
               onClick={handleLogout}
-              className="inline-flex items-center gap-2 rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm font-semibold text-red-400 transition hover:bg-red-500 hover:text-white"
+              className="inline-flex items-center gap-2 rounded-md border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm font-semibold text-red-400 transition hover:bg-red-500 hover:text-white"
             >
               <LogOut size={17} />
               Logout
@@ -271,19 +271,19 @@ const AdminProfile = () => {
 
         {/* ERROR */}
         {error && (
-          <div className="mb-6 flex items-center gap-3 rounded-xl border border-red-500/20 bg-red-500/10 p-4 text-sm text-red-400">
+          <div className="mb-6 flex items-center gap-3 rounded-md border border-red-500/20 bg-red-500/10 p-4 text-sm text-red-400">
             <AlertCircle size={19} />
             {error}
           </div>
         )}
 
         {/* ADMIN PROFILE CARD */}
-        <section className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#1b211e] p-6 sm:p-9">
-          <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#b5f36d]/10 blur-3xl" />
+        <section className="relative overflow-hidden rounded-md border border-docmed-line bg-docmed-surface p-6 sm:p-9">
+          <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-docmed-primary/10 blur-3xl" />
 
           <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center">
 
-            <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-2xl bg-[#b5f36d] text-3xl font-extrabold text-[#152019]">
+            <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-md bg-docmed-primary text-3xl font-extrabold text-white">
               {admin.profileImage ? (
                 <img
                   src={admin.profileImage}
@@ -301,27 +301,27 @@ const AdminProfile = () => {
                   {admin.username || "Administrator"}
                 </h2>
 
-                <span className="inline-flex items-center gap-1 rounded-full border border-[#b5f36d]/20 bg-[#b5f36d]/10 px-3 py-1 text-xs font-bold text-[#b5f36d]">
+                <span className="inline-flex items-center gap-1 rounded-full border border-docmed-primary/20 bg-docmed-primary/10 px-3 py-1 text-xs font-bold text-docmed-primary">
                   <ShieldCheck size={13} />
                   ADMIN
                 </span>
               </div>
 
-              <p className="mt-2 text-sm text-gray-400">
+              <p className="mt-2 text-sm text-docmed-muted">
                 {admin.email || admin.gmail || "Email unavailable"}
               </p>
 
-              <p className="mt-2 flex items-center gap-2 text-xs text-gray-500">
+              <p className="mt-2 flex items-center gap-2 text-xs text-docmed-muted">
                 <CalendarDays size={14} />
                 Administrator Account
               </p>
             </div>
 
-            <div className="rounded-xl border border-[#b5f36d]/20 bg-[#b5f36d]/5 p-4">
-              <p className="text-xs text-gray-500">
+            <div className="rounded-md border border-docmed-primary/20 bg-docmed-primary/5 p-4">
+              <p className="text-xs text-docmed-muted">
                 Account Status
               </p>
-              <p className="mt-2 flex items-center gap-2 font-bold text-[#b5f36d]">
+              <p className="mt-2 flex items-center gap-2 font-bold text-docmed-primary">
                 <Activity size={17} />
                 Active
               </p>
@@ -335,7 +335,7 @@ const AdminProfile = () => {
             <h2 className="text-xl font-bold">
               Platform Overview
             </h2>
-            <p className="mt-1 text-sm text-gray-400">
+            <p className="mt-1 text-sm text-docmed-muted">
               Overall DOCmed platform statistics.
             </p>
           </div>
@@ -348,17 +348,17 @@ const AdminProfile = () => {
                 <Link
                   key={stat.title}
                   to={stat.path}
-                  className="rounded-2xl border border-white/10 bg-[#1b211e] p-5 transition hover:-translate-y-1 hover:border-[#b5f36d]/30"
+                  className="rounded-md border border-docmed-line bg-docmed-surface p-5 transition hover:-translate-y-1 hover:border-docmed-primary/30"
                 >
                   <div className="flex items-center justify-between">
-                    <div className={`rounded-xl p-3 ${stat.bg} ${stat.color}`}>
+                    <div className={`rounded-md p-3 ${stat.bg} ${stat.color}`}>
                       <Icon size={22} />
                     </div>
 
-                    <ArrowUpRight size={18} className="text-gray-500" />
+                    <ArrowUpRight size={18} className="text-docmed-muted" />
                   </div>
 
-                  <p className="mt-5 text-sm text-gray-400">
+                  <p className="mt-5 text-sm text-docmed-muted">
                     {stat.title}
                   </p>
 
@@ -377,7 +377,7 @@ const AdminProfile = () => {
             Order Overview
           </h2>
 
-          <p className="mt-1 text-sm text-gray-400">
+          <p className="mt-1 text-sm text-docmed-muted">
             Monitor order processing across all pharmacies.
           </p>
 
@@ -388,11 +388,11 @@ const AdminProfile = () => {
               return (
                 <div
                   key={item.title}
-                  className="rounded-2xl border border-white/10 bg-[#1b211e] p-5"
+                  className="rounded-md border border-docmed-line bg-docmed-surface p-5"
                 >
                   <div className="flex items-center gap-3">
                     <Icon size={22} className={item.color} />
-                    <p className="text-sm text-gray-400">
+                    <p className="text-sm text-docmed-muted">
                       {item.title}
                     </p>
                   </div>
@@ -407,24 +407,24 @@ const AdminProfile = () => {
         </section>
 
         {/* REVENUE */}
-        <section className="mt-5 rounded-2xl border border-[#b5f36d]/20 bg-[#b5f36d]/5 p-6">
+        <section className="mt-5 rounded-md border border-docmed-primary/20 bg-docmed-primary/5 p-6">
           <div className="flex items-center gap-4">
-            <div className="rounded-xl bg-[#b5f36d]/10 p-3 text-[#b5f36d]">
+            <div className="rounded-md bg-docmed-primary/10 p-3 text-docmed-primary">
               <IndianRupee size={25} />
             </div>
 
             <div>
-              <p className="text-sm text-gray-400">
+              <p className="text-sm text-docmed-muted">
                 Reported Order Revenue
               </p>
 
-              <h2 className="mt-1 text-3xl font-extrabold text-[#b5f36d]">
+              <h2 className="mt-1 text-3xl font-extrabold text-docmed-primary">
                 ₹{stats.revenue.toLocaleString("en-IN")}
               </h2>
             </div>
           </div>
 
-          <p className="mt-3 text-xs text-gray-500">
+          <p className="mt-3 text-xs text-docmed-muted">
             Revenue definition must be determined by your backend.
             This value should not automatically be treated as platform profit.
           </p>
@@ -437,7 +437,7 @@ const AdminProfile = () => {
               Platform Management
             </h2>
 
-            <p className="mt-2 text-sm text-gray-400">
+            <p className="mt-2 text-sm text-docmed-muted">
               Access and manage DOCmed platform resources.
             </p>
           </div>
@@ -450,16 +450,16 @@ const AdminProfile = () => {
                 <Link
                   key={item.title}
                   to={item.path}
-                  className="group rounded-2xl border border-white/10 bg-[#1b211e] p-6 transition hover:-translate-y-1 hover:border-[#b5f36d]/30"
+                  className="group rounded-md border border-docmed-line bg-docmed-surface p-6 transition hover:-translate-y-1 hover:border-docmed-primary/30"
                 >
                   <div className="flex items-center justify-between">
-                    <div className="rounded-xl bg-[#b5f36d]/10 p-3 text-[#b5f36d]">
+                    <div className="rounded-md bg-docmed-primary/10 p-3 text-docmed-primary">
                       <Icon size={24} />
                     </div>
 
                     <ArrowUpRight
                       size={20}
-                      className="text-gray-500 transition group-hover:text-[#b5f36d]"
+                      className="text-docmed-muted transition group-hover:text-docmed-primary"
                     />
                   </div>
 
@@ -467,7 +467,7 @@ const AdminProfile = () => {
                     {item.title}
                   </h3>
 
-                  <p className="mt-2 text-sm leading-6 text-gray-400">
+                  <p className="mt-2 text-sm leading-6 text-docmed-muted">
                     {item.description}
                   </p>
                 </Link>
@@ -477,7 +477,7 @@ const AdminProfile = () => {
         </section>
 
         {/* FOOTER */}
-        <footer className="mt-12 border-t border-white/10 py-7 text-center text-sm text-gray-500">
+        <footer className="mt-12 border-t border-docmed-line py-7 text-center text-sm text-docmed-muted">
           DOCmed Admin Dashboard · Manage your healthcare ecosystem.
         </footer>
 

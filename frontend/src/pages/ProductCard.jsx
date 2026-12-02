@@ -8,6 +8,9 @@ export default function ProductCard({ product }) {
   const [message, setMessage] = useState("");
   const navigate = useNavigate();
   const location = useLocation();
+  const price = Number(
+  product.price ?? product["price(₹)"] ?? 0
+);
 
   if (!product) return null;
   const addToCart = async (productId) => {
@@ -57,28 +60,28 @@ export default function ProductCard({ product }) {
 };
 
   return (
-    <div className="mx-auto mt-4 w-full max-w-[320px] overflow-hidden rounded-2xl border border-white/10 bg-[#262d36] p-4 transition hover:border-[#5fd08a]/50">
+    <div className="mx-auto mt-4 w-full max-w-[320px] overflow-hidden rounded-md border border-docmed-line bg-docmed-surface p-4 transition hover:border-docmed-line/50">
 
       {/* Medicine Name */}
-      <h3 className="text-base font-semibold leading-relaxed text-[#f3f5f7] sm:text-lg">
+      <h3 className="text-base font-semibold leading-relaxed text-docmed-ink sm:text-lg">
         {product.name}
       </h3>
 
       {/* Manufacturer */}
-      <p className="mt-2 text-sm text-[#9ba5b0]">
-        {product.manufacturerName}
+      <p className="mt-2 text-sm text-docmed-muted">
+        {product.manufacturer_name}
       </p>
 
       {/* Price */}
-      <div className="mt-4 border-t border-white/10 pt-3">
-        <span className="text-xl font-bold text-[#5fd08a]">
-          ₹{Number(product.price).toFixed(2)}
+      <div className="mt-4 border-t border-docmed-line pt-3">
+        <span className="text-xl font-bold text-docmed-success">
+          ₹{Number(price).toFixed(2)}
         </span>
       </div>
 
       {/* Status Message */}
       {message && (
-        <p className="mt-3 text-sm text-center text-[#5fd08a]">
+        <p className="mt-3 text-sm text-center text-docmed-success">
           {message}
         </p>
       )}
@@ -87,14 +90,14 @@ export default function ProductCard({ product }) {
       <button
         onClick={() => addToCart(product._id)}
         disabled={loading}
-        className="mt-4 w-full rounded-xl bg-[#5fd08a] py-2.5 text-sm font-semibold text-[#1b2128] transition hover:bg-[#4cbd78] disabled:cursor-not-allowed disabled:opacity-50"
+        className="mt-4 w-full rounded-md bg-docmed-primary py-2.5 text-sm font-semibold text-[white] transition hover:bg-docmed-primary-hover disabled:cursor-not-allowed disabled:opacity-50"
       >
         {loading ? "Adding..." : "Add to Cart"}
       </button>
 
       {/* Buy Now */}
       <button
-        className="mt-2 w-full rounded-xl border border-[#5fd08a] py-2.5 text-sm font-semibold text-[#5fd08a] transition hover:bg-[#4cbd78]/10"
+        className="mt-2 w-full rounded-md border border-docmed-line py-2.5 text-sm font-semibold text-docmed-success transition hover:bg-docmed-primary-hover/10"
       >
         Buy Now
       </button>

@@ -306,8 +306,8 @@ function HeroDots() {
 // DOCTOR CARD
 function DoctorRow({ doc }) {
   return (
-    <div className="flex items-center gap-3.5 rounded-2xl border border-[#303D35] bg-[#1D2822] p-3">
-      <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[#0B0F0E] text-[15px] font-extrabold">
+    <div className="flex items-center gap-3.5 rounded-md border border-docmed-line bg-docmed-surface-low p-3">
+      <div className="grid h-12 w-12 shrink-0 place-items-center rounded-md bg-docmed-page text-[15px] font-extrabold">
         {doc.initials}
       </div>
 
@@ -316,11 +316,11 @@ function DoctorRow({ doc }) {
           {doc.name}
         </h3>
 
-        <p className="text-xs text-[#A1AAA3]">
+        <p className="text-xs text-docmed-muted">
           {doc.spec} • {doc.exp}
         </p>
 
-        <p className="mt-0.5 flex items-center gap-1.5 text-xs font-semibold text-[#22C55E]">
+        <p className="mt-0.5 flex items-center gap-1.5 text-xs font-semibold text-docmed-success">
           <Icon name="clock" size={13} />
           {doc.slot}
         </p>
@@ -333,7 +333,7 @@ function DoctorRow({ doc }) {
 
         <Link
           to="/doctors"
-          className="rounded-full border border-[#303D35] px-[18px] py-1.5 text-[13px] font-bold transition hover:border-[#F97316] hover:bg-[#F97316] hover:text-white"
+          className="rounded-full border border-docmed-line px-[18px] py-1.5 text-[13px] font-bold transition hover:border-docmed-primary hover:bg-docmed-primary hover:text-white"
         >
           Book
         </Link>
@@ -399,7 +399,7 @@ export default function Home() {
  
 
   return (
-    <main className="relative bg-[#0B0F0E] font-['Manrope',system-ui,sans-serif] text-[#F5F7F5] antialiased">
+    <main className="relative bg-docmed-page font-['Manrope',system-ui,sans-serif] text-docmed-ink antialiased">
 
       {/* FONT */}
       <style>
@@ -409,7 +409,7 @@ export default function Home() {
       {/* HERO */}
       <section
         aria-label="Welcome"
-        className="sticky top-0 h-[100svh] min-h-[560px] overflow-hidden bg-[#0B0F0E]"
+        className="sticky top-0 h-[100svh] min-h-[560px] overflow-hidden bg-docmed-page"
       >
         <HeroDots />
 
@@ -422,13 +422,13 @@ export default function Home() {
             willChange: "filter, transform",
           }}
         >
-          <p className="mb-6 inline-flex w-fit items-center gap-2 rounded-full border border-[#303D35] bg-[#1D2822] px-3.5 py-2 text-[13px] font-semibold">
+          <p className="mb-6 inline-flex w-fit items-center gap-2 rounded-full border border-docmed-line bg-docmed-surface-low px-3.5 py-2 text-[13px] font-semibold">
             <Icon name="pin" size={15} />
             Delivering to Jamui, Bihar
           </p>
 
           <blockquote>
-            <p className="mb-3 text-sm font-extrabold uppercase tracking-[0.22em] text-[#F97316]">
+            <p className="mb-3 text-sm font-extrabold uppercase tracking-[0.22em] text-docmed-primary">
               Your health, our priority
             </p>
 
@@ -436,12 +436,12 @@ export default function Home() {
               “{QUOTE}”
             </p>
 
-            <footer className="mt-6 text-base font-semibold text-[#A1AAA3] sm:text-lg">
+            <footer className="mt-6 text-base font-semibold text-docmed-muted sm:text-lg">
               {QUOTE_BY}
             </footer>
           </blockquote>
 
-          <p className="mt-8 max-w-[44ch] text-base leading-relaxed text-[#A1AAA3] sm:text-lg">
+          <p className="mt-8 max-w-[44ch] text-base leading-relaxed text-docmed-muted sm:text-lg">
             Medicines, doctors and lab tests from verified
             pharmacies and clinics near you.
           </p>
@@ -450,7 +450,7 @@ export default function Home() {
         {/* SCROLL DIM LAYER */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[#0B0F0E]"
+          className="pointer-events-none absolute inset-0 bg-docmed-page"
           style={{ opacity: p * 0.5 }}
         />
       </section>
@@ -465,15 +465,15 @@ export default function Home() {
           />
         ))}
       </div> */}
-      <div className="relative z-10 -mt-[32svh] rounded-t-[32px] border-t border-[#303D35] bg-[#151C19] pb-16 sm:-mt-[30svh] sm:rounded-t-[40px] lg:-mt-[24svh]">
+      <div className="relative z-10 -mt-[32svh] rounded-t-[32px] border-t border-docmed-line bg-docmed-surface-low pb-16 sm:-mt-[30svh] sm:rounded-t-[40px] lg:-mt-[24svh]">
 
         <div className="mx-auto max-w-[1280px] px-4 pt-3 sm:px-8">
 
           {/* SCROLL HINT */}
           <div className="flex flex-col items-center gap-1 pb-4">
-            <span className="h-1.5 w-12 rounded-full bg-[#303D35]" />
+            <span className="h-1.5 w-12 rounded-full bg-docmed-line" />
 
-            <span className="flex items-center gap-1 text-xs font-semibold text-[#A1AAA3]">
+            <span className="flex items-center gap-1 text-xs font-semibold text-docmed-muted">
               Scroll to explore
               <Icon name="down" size={14} />
             </span>
@@ -485,9 +485,9 @@ export default function Home() {
               <Link
                 key={service.title}
                 to={service.to}
-                className="flex items-center gap-3.5 rounded-2xl border border-[#303D35] bg-[#0B0F0E] px-4 py-3.5 transition hover:border-[#F97316]"
+                className="flex items-center gap-3.5 rounded-md border border-docmed-line bg-docmed-page px-4 py-3.5 transition hover:border-docmed-primary"
               >
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#1D2822]">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-md bg-docmed-surface-low">
                   <Icon name={service.icon} size={22} />
                 </span>
 
@@ -496,7 +496,7 @@ export default function Home() {
                     {service.title}
                   </strong>
 
-                  <small className="mt-0.5 block text-[12.5px] text-[#A1AAA3]">
+                  <small className="mt-0.5 block text-[12.5px] text-docmed-muted">
                     {service.note}
                   </small>
                 </span>
@@ -510,7 +510,7 @@ export default function Home() {
             </h2>     
             <Link
               to="/medicines"
-              className="text-sm font-bold text-[#F97316] underline underline-offset-4"
+              className="text-sm font-bold text-docmed-primary underline underline-offset-4"
             >
               See all
             </Link>
@@ -528,7 +528,7 @@ export default function Home() {
 
                 <Link
                   to="/doctors"
-                  className="text-sm font-bold text-[#F97316] underline underline-offset-4"
+                  className="text-sm font-bold text-docmed-primary underline underline-offset-4"
                 >
                   See all
                 </Link>
@@ -542,7 +542,7 @@ export default function Home() {
             </div>
 
             {/* STATS */}
-            <div className="flex flex-col justify-between gap-6 rounded-[24px] border border-[#303D35] bg-[#0B0F0E] p-6">
+            <div className="flex flex-col justify-between gap-6 rounded-[24px] border border-docmed-line bg-docmed-page p-6">
 
               <dl className="grid grid-cols-3 gap-3 lg:grid-cols-1 lg:gap-5">
                 {STATS.map((stat) => (
@@ -551,19 +551,19 @@ export default function Home() {
                       {stat.value}
                     </dt>
 
-                    <dd className="mt-0.5 text-[13px] text-[#A1AAA3]">
+                    <dd className="mt-0.5 text-[13px] text-docmed-muted">
                       {stat.label}
                     </dd>
                   </div>
                 ))}
               </dl>
 
-              <ul className="space-y-2.5 border-t border-[#303D35] pt-5 text-sm font-semibold text-[#A1AAA3]">
+              <ul className="space-y-2.5 border-t border-docmed-line pt-5 text-sm font-semibold text-docmed-muted">
                 <li className="flex items-center gap-2.5">
                   <Icon
                     name="shield"
                     size={18}
-                    className="text-[#22C55E]"
+                    className="text-docmed-success"
                   />
                   Licensed, verified pharmacies
                 </li>
@@ -572,7 +572,7 @@ export default function Home() {
                   <Icon
                     name="truck"
                     size={18}
-                    className="text-[#22C55E]"
+                    className="text-docmed-success"
                   />
                   Free delivery over ₹499
                 </li>

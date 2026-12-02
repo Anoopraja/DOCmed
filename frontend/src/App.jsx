@@ -15,7 +15,7 @@ import AdminProfile from "./pages/user/AdminProfile.jsx";
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-[#111920] text-white">
+    <div className="min-h-screen bg-docmed-page font-body text-docmed-ink">
       <Navbar />
       <main className="flex-1">
         <Routes>

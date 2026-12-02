@@ -18,7 +18,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className=" bg-[#101713] text-white">
+    <footer className=" bg-docmed-page text-docmed-ink">
 
       {/* TOP CTA */}
       
@@ -32,24 +32,24 @@ export default function Footer() {
           <div>
             <Link to="/" className="inline-flex items-center gap-3">
 
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#b5f36d] text-[#152019] text-2xl font-bold">
+              <div className="flex h-11 w-11 items-center justify-center rounded-md bg-white text-docmed-primary text-2xl font-bold">
                 +
               </div>
 
               <h2 className="text-2xl font-bold tracking-tight">
-                DOC<span className="text-[#b5f36d]">med</span>
+                DOC<span className="text-docmed-primary">med</span>
               </h2>
 
             </Link>
 
-            <p className="mt-5 max-w-xs text-sm leading-7 text-gray-400">
+            <p className="mt-5 max-w-xs text-sm leading-7 text-docmed-muted">
               Your trusted healthcare partner. Discover medicines,
               connect with experienced doctors and get healthcare
               essentials delivered to your doorstep.
             </p>
 
-            <div className="mt-6 flex items-center gap-2 text-sm text-gray-400">
-              <span className="text-[#b5f36d] text-lg">✚</span>
+            <div className="mt-6 flex items-center gap-2 text-sm text-docmed-muted">
+              <span className="text-docmed-primary text-lg">✚</span>
               Healthcare you can trust.
             </div>
           </div>
@@ -60,16 +60,16 @@ export default function Footer() {
               Quick Links
             </h3>
 
-            <div className="h-1 w-9 bg-[#b5f36d] rounded-full mt-3 mb-6" />
+            <div className="h-1 w-9 bg-docmed-primary rounded-full mt-3 mb-6" />
 
             <ul className="space-y-4">
               {quickLinks.map((item) => (
                 <li key={item.name}>
                   <Link
                     to={item.path}
-                    className="group flex items-center gap-2 text-sm text-gray-400 hover:text-[#b5f36d] transition"
+                    className="group flex items-center gap-2 text-sm text-docmed-muted hover:text-docmed-primary transition"
                   >
-                    <span className="h-1.5 w-1.5 rounded-full bg-gray-600 group-hover:bg-[#b5f36d] transition" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-gray-600 group-hover:bg-docmed-primary transition" />
                     {item.name}
                   </Link>
                 </li>
@@ -83,14 +83,14 @@ export default function Footer() {
               Customer Support
             </h3>
 
-            <div className="h-1 w-9 bg-orange-400 rounded-full mt-3 mb-6" />
+            <div className="h-1 w-9 bg-docmed-primary rounded-full mt-3 mb-6" />
 
             <ul className="space-y-4">
               {supportLinks.map((item) => (
                 <li key={item.name}>
                   <Link
                     to={item.path}
-                    className="text-sm text-gray-400 hover:text-orange-400 transition"
+                    className="text-sm text-docmed-muted hover:text-docmed-primary transition"
                   >
                     {item.name}
                   </Link>
@@ -105,12 +105,12 @@ export default function Footer() {
               Get In Touch
             </h3>
 
-            <div className="h-1 w-9 bg-[#b5f36d] rounded-full mt-3 mb-6" />
+            <div className="h-1 w-9 bg-docmed-primary rounded-full mt-3 mb-6" />
 
-            <ul className="space-y-5 text-sm text-gray-400">
+            <ul className="space-y-5 text-sm text-docmed-muted">
 
               <li className="flex items-center gap-3">
-                <span className="text-[#b5f36d] text-lg">@</span>
+                <span className="text-docmed-primary text-lg">@</span>
                 <a
                   href="mailto:support@docmed.com"
                   className="hover:text-white transition"
@@ -120,7 +120,7 @@ export default function Footer() {
               </li>
 
               <li className="flex items-center gap-3">
-                <span className="text-[#b5f36d] text-lg">☎</span>
+                <span className="text-docmed-primary text-lg">☎</span>
                 <a
                   href="tel:+910000000000"
                   className="hover:text-white transition"
@@ -130,7 +130,7 @@ export default function Footer() {
               </li>
 
               <li className="flex items-center gap-3">
-                <span className="text-orange-400 text-lg">⌖</span>
+                <span className="text-docmed-primary text-lg">⌖</span>
                 India
               </li>
 
@@ -142,7 +142,7 @@ export default function Footer() {
               <a
                 href="#"
                 aria-label="Facebook"
-                className="h-10 w-10 flex items-center justify-center rounded-xl bg-white/5 border border-white/10 text-gray-400 hover:bg-[#b5f36d] hover:text-[#152019] transition font-bold"
+                className="h-10 w-10 flex items-center justify-center rounded-md bg-docmed-surface-low border border-docmed-line text-docmed-muted hover:bg-docmed-primary hover:text-white transition font-bold"
               >
                 f
               </a>
@@ -150,7 +150,7 @@ export default function Footer() {
               <a
                 href="#"
                 aria-label="Instagram"
-                className="h-10 w-10 flex items-center justify-center rounded-xl bg-white/5 border border-white/10 text-gray-400 hover:bg-orange-400 hover:text-[#152019] transition text-xl"
+                className="h-10 w-10 flex items-center justify-center rounded-md bg-docmed-surface-low border border-docmed-line text-docmed-muted hover:bg-docmed-primary-hover hover:text-white transition text-xl"
               >
                 ◎
               </a>
@@ -161,15 +161,15 @@ export default function Footer() {
         </div>
 
         {/* COPYRIGHT */}
-        <div className="border-t border-white/10 mt-14 pt-7 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="border-t border-docmed-line mt-14 pt-7 flex flex-col sm:flex-row items-center justify-between gap-4">
 
-          <p className="text-xs text-gray-500 text-center">
+          <p className="text-xs text-docmed-muted text-center">
             © {new Date().getFullYear()} DOCmed. All rights reserved.
           </p>
 
-          <p className="text-xs text-gray-500 flex items-center gap-2">
+          <p className="text-xs text-docmed-muted flex items-center gap-2">
             Made for better healthcare
-            <span className="text-[#b5f36d] text-base">♥</span>
+            <span className="text-docmed-primary text-base">♥</span>
           </p>
 
         </div>

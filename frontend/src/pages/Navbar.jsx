@@ -156,7 +156,7 @@ const Navbar = () => {
         : "/userprofile";
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#101713]/95 text-white backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-docmed-line bg-docmed-page/95 text-docmed-ink backdrop-blur-xl">
 
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 md:px-10">
 
@@ -168,30 +168,30 @@ const Navbar = () => {
           className="flex shrink-0 items-center gap-2"
           onClick={closeMenu}
         >
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f9faf8] text-2xl font-bold text-[#152019]">
+          <div className="flex h-10 w-10 items-center justify-center rounded-md bg-docmed-surface text-2xl font-bold text-docmed-ink">
             +
           </div>
 
           <span className="text-xl font-bold tracking-tight">
-            DOC<span className="text-[#b5f36d]">med</span>
+            DOC<span className="text-docmed-primary">med</span>
           </span>
         </Link>
 
         {/* DESKTOP NAVIGATION */}
 
         <nav
-          className="hidden items-center gap-8 text-sm text-gray-300 md:flex"
+          className="hidden items-center gap-8 text-sm text-docmed-muted md:flex"
           aria-label="Primary navigation"
         >
           {navItems.map((item) => (
             <Link
               key={item.label}
               to={item.to}
-              className="group relative transition hover:text-[#b5f36d]"
+              className="group relative transition hover:text-docmed-primary"
             >
               {item.label}
 
-              <span className="absolute -bottom-2 left-0 h-0.5 w-0 rounded-full bg-[#b5f36d] transition-all group-hover:w-full" />
+              <span className="absolute -bottom-2 left-0 h-0.5 w-0 rounded-full bg-docmed-primary transition-all group-hover:w-full" />
             </Link>
           ))}
         </nav>
@@ -205,7 +205,7 @@ const Navbar = () => {
           <Link
             to="/wishlist"
             aria-label="View favorite medicines"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-xl text-gray-300 transition hover:bg-white/10 hover:text-orange-400"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-docmed-line text-xl text-docmed-muted transition hover:bg-docmed-surface-low hover:text-docmed-primary"
           >
             ♡
           </Link> */}
@@ -215,12 +215,12 @@ const Navbar = () => {
           <Link
             to="/cart"
             aria-label={`View cart with ${cartCount} items`}
-            className="relative flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-gray-300 transition hover:bg-white/10 hover:text-[#b5f36d]"
+            className="relative flex h-10 w-10 items-center justify-center rounded-full border border-docmed-line text-docmed-muted transition hover:bg-docmed-surface-low hover:text-docmed-primary"
           >
             <span className="text-xl">🛒</span>
 
             {cartCount > 0 && (
-              <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-orange-400 px-1 text-[9px] font-bold text-black">
+              <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-docmed-primary px-1 text-[9px] font-bold text-white">
                 {cartCount}
               </span>
             )}
@@ -233,7 +233,7 @@ const Navbar = () => {
 
               <Link
                 to={profileRoute}
-                className="rounded-full border border-[#b5f36d]/30 px-5 py-2.5 text-sm font-semibold text-[#b5f36d] transition hover:bg-[#b5f36d]/10"
+                className="rounded-full border border-docmed-primary/30 px-5 py-2.5 text-sm font-semibold text-docmed-primary transition hover:bg-docmed-primary/10"
               >
                <User />
               </Link>
@@ -252,14 +252,14 @@ const Navbar = () => {
 
               <Link
                 to="/login"
-                className="rounded-full border border-white/20 px-5 py-2.5 text-sm font-semibold text-white transition hover:border-[#b5f36d] hover:text-[#b5f36d]"
+                className="rounded-full border border-docmed-line px-5 py-2.5 text-sm font-semibold text-docmed-ink transition hover:border-docmed-primary hover:text-docmed-primary"
               >
                 Login
               </Link>
 
               <Link
                 to="/register"
-                className="rounded-full bg-[#b5f36d] px-5 py-2.5 text-sm font-semibold text-[#152019] transition hover:bg-orange-400"
+                className="rounded-full bg-docmed-primary px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-docmed-primary-hover"
               >
                 Register
               </Link>
@@ -274,7 +274,7 @@ const Navbar = () => {
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((open) => !open)}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-xl text-gray-300 transition hover:bg-white/10 md:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-docmed-line text-xl text-docmed-muted transition hover:bg-docmed-surface-low md:hidden"
           >
             {menuOpen ? "✕" : "☰"}
           </button>
@@ -286,7 +286,7 @@ const Navbar = () => {
 
       {menuOpen && (
         <nav
-          className="border-t border-white/10 bg-[#101713] px-5 py-4 md:hidden"
+          className="border-t border-docmed-line bg-docmed-page px-5 py-4 md:hidden"
           aria-label="Mobile navigation"
         >
 
@@ -295,7 +295,7 @@ const Navbar = () => {
               key={item.label}
               to={item.to}
               onClick={closeMenu}
-              className="block border-b border-white/5 py-3 text-sm text-gray-300 transition last:border-0 hover:text-[#b5f36d]"
+              className="block border-b border-docmed-line py-3 text-sm text-docmed-muted transition last:border-0 hover:text-docmed-primary"
             >
               {item.label}
             </Link>
@@ -310,7 +310,7 @@ const Navbar = () => {
                 <Link
                   to={profileRoute}
                   onClick={closeMenu}
-                  className="rounded-xl border border-[#b5f36d]/30 py-3 text-center text-sm font-semibold text-[#b5f36d]"
+                  className="rounded-md border border-docmed-primary/30 py-3 text-center text-sm font-semibold text-docmed-primary"
                 >
                   My Profile
                 </Link>
@@ -318,7 +318,7 @@ const Navbar = () => {
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="rounded-xl bg-red-500/10 py-3 text-sm font-bold text-red-400 transition hover:bg-red-500 hover:text-white"
+                  className="rounded-md bg-red-500/10 py-3 text-sm font-bold text-red-400 transition hover:bg-red-500 hover:text-white"
                 >
                   Logout
                 </button>
@@ -328,7 +328,7 @@ const Navbar = () => {
                 <Link
                   to="/login"
                   onClick={closeMenu}
-                  className="rounded-xl border border-white/20 py-3 text-center text-sm font-semibold hover:border-[#b5f36d] hover:text-[#b5f36d]"
+                  className="rounded-md border border-docmed-line py-3 text-center text-sm font-semibold hover:border-docmed-primary hover:text-docmed-primary"
                 >
                   Login
                 </Link>
@@ -336,7 +336,7 @@ const Navbar = () => {
                 <Link
                   to="/register"
                   onClick={closeMenu}
-                  className="rounded-xl bg-[#b5f36d] py-3 text-center text-sm font-bold text-[#152019] hover:bg-orange-400"
+                  className="rounded-md bg-docmed-primary py-3 text-center text-sm font-bold text-white hover:bg-docmed-primary-hover"
                 >
                   Register
                 </Link>
