@@ -225,12 +225,11 @@ function Medicine() {
                   </p>
                 }
               >
-                <div className="grid grid-cols-[repeat(auto-fit,minmax(160px,1fr))] gap-4 sm:gap-5">
+                <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] items-stretch gap-4 sm:gap-5">
                   {displayedMedicines.map((medicine, index) => (
-                    <Products
-                      key={`${medicine._id}-${index}`}
-                      product={medicine}
-                    />
+                    <div key={`${medicine._id}-${index}`} className="min-w-0 h-full">
+                      <Products product={medicine} />
+                    </div>
                   ))}
                 </div>
               </InfiniteScroll>
