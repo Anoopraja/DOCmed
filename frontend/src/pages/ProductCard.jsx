@@ -1,10 +1,13 @@
 
 import { useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import api from "../../api/api.js";
 
 export default function ProductCard({ product }) {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
+  const navigate = useNavigate();
+  const location = useLocation();
 
   if (!product) return null;
   const addToCart = async (productId) => {
@@ -12,7 +15,7 @@ export default function ProductCard({ product }) {
     const token = localStorage.getItem("token") || sessionStorage.getItem("token");
 
     if (!token) {
-      setMessage("Please login first to add products to cart.");
+      navigate("/login", { state: { from: location } });
       return;
     }
 
@@ -35,6 +38,13 @@ export default function ProductCard({ product }) {
       "Error adding to cart:",
       error.response?.data || error.message
     );
+
+    if (error.response?.status === 401) {
+      localStorage.removeItem("token");
+      sessionStorage.removeItem("token");
+      navigate("/login", { state: { from: location }, replace: true });
+      return;
+    }
 
     setMessage(
       error.response?.data?.message ||
@@ -62,7 +72,7 @@ export default function ProductCard({ product }) {
       {/* Price */}
       <div className="mt-4 border-t border-white/10 pt-3">
         <span className="text-xl font-bold text-[#5fd08a]">
-          ₹{Number(product["price(₹)"]).toFixed(2)}
+          ₹{Number(product.price).toFixed(2)}
         </span>
       </div>
 

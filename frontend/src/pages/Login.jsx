@@ -1,6 +1,6 @@
 import api from "../../api/api.js"
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   HeartPulse,
   Mail,
@@ -15,6 +15,7 @@ import {
 
 export default function Login() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -57,7 +58,11 @@ export default function Login() {
         storage.setItem("token", response.data.token);
       }
 
-      navigate(formData.role === "shopowner" ? "/shopowerprofile" : "/userprofile");
+      const returnPath = location.state?.from?.pathname;
+      const profilePath = formData.role === "shopowner"
+        ? "/shopownerprofile"
+        : "/userprofile";
+      navigate(returnPath || profilePath, { replace: true });
     } catch (err) {
       setError(err.response?.data?.message || "Something went wrong. Try again.");
     } finally {

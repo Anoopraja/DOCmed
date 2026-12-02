@@ -9,87 +9,116 @@ import {
   X,
 } from "lucide-react";
 
+const searchMedicines = async (query) => {
+  const response = await api.get("/product/search", {
+    params: { q: query },
+  });
+
+  return Array.isArray(response.data.medicines)
+    ? response.data.medicines
+    : [];
+};
+
 function Medicine() {
 
-  const [loadingMore, setLoadingMore] = useState(false);
   const [hasMore, setHasMore] = useState(true);
-  const [activeCategory, setActiveCategory] = useState("All Medicines");
   const [search, setSearch] = useState("");
   const [medicines, setMedicines] = useState([]);
+  const [searchResponse, setSearchResponse] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  // Initial Fetch
-  // useEffect(() => {
-  //   let cancelled = false;
 
-    // Fetch Medicines
-    const fetchInitialMedicines = async (offset = 0) => {
-      try {
-        if (offset === 0) {
-          setLoading(true);
-        } else {
-          setLoadingMore(true);
-        }
-
-        setError("");
-
-        console.log("Fetching offset:", offset);
-
-        const response = await api.get(
-          `/product/allproducts?limit=40&offset=${offset}`
-        );
-
-        const newMedicines = response.data.data || [];
-
-        
-        console.log("Received medicines:", newMedicines.length);
-
-        setMedicines((prev) =>
-          offset === 0
-            ? newMedicines
-            : [...prev, ...newMedicines]
-        );
-
-        setHasMore(newMedicines.length === 40);
-
-      } catch (error) {
-        console.error("Medicine fetch error:", error);
-
-        setError("Unable to fetch medicines.");
-
-      } finally {
-        setLoading(false);
-        setLoadingMore(false);
+  // Fetch Medicines
+  const fetchInitialMedicines = async (offset = 0) => {
+    try {
+      if (offset === 0) {
+        setLoading(true);
       }
+
+      setError("");
+
+      console.log("Fetching offset:", offset);
+
+      const response = await api.get(
+        `/product/allproducts?limit=40&offset=${offset}`
+      );
+
+      const newMedicines = response.data.data || [];
+
+
+      console.log("Received medicines:", newMedicines.length);
+
+      setMedicines((prev) =>
+        offset === 0
+          ? newMedicines
+          : [...prev, ...newMedicines]
+      );
+
+      setHasMore(newMedicines.length === 40);
+
+    } catch (error) {
+      console.error("Medicine fetch error:", error);
+
+      setError("Unable to fetch medicines.");
+
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    const timeoutId = setTimeout(() => fetchInitialMedicines(0), 0);
+    return () => clearTimeout(timeoutId);
+  }, []);
+
+  useEffect(() => {
+    const query = search.trim();
+
+    if (query.length < 2) return;
+
+    let cancelled = false;
+
+    const timeoutId = setTimeout(async () => {
+      try {
+        const results = await searchMedicines(query);
+        if (!cancelled) setSearchResponse({ query, results, error: "" });
+      } catch (searchRequestError) {
+        console.error("Search error:", searchRequestError);
+        if (!cancelled) {
+          setSearchResponse({
+            query,
+            results: [],
+            error: "Unable to search medicines. Please try again.",
+          });
+        }
+      }
+    }, 300);
+
+    return () => {
+      cancelled = true;
+      clearTimeout(timeoutId);
     };
+  }, [search]);
 
-    useEffect(() => {
-      fetchInitialMedicines(0);
-    },[])
-
-
-  //   fetchInitialMedicines();
-  //   return () => {
-  //     cancelled = true;
-  //   };
-  // }, []);
-
-  // Search and Category Filter
-  const filteredMedicines = medicines.filter((medicine) => {
-    const searchText = search.toLowerCase();
-
-    const matchesSearch =
-      medicine.name?.toLowerCase().includes(searchText) ||
-      medicine.manufacturerName?.toLowerCase().includes(searchText) ||
-      medicine.shortComposition1?.toLowerCase().includes(searchText) ||
-      medicine.shortComposition2?.toLowerCase().includes(searchText);
-
-    const matchesCategory =
-      activeCategory === "All Medicines" ||
-      (activeCategory === "Healthcare" && true);
-
-    return matchesSearch && matchesCategory;
-  });
+  const searchText = search.trim().toLowerCase();
+  const searchResponseMatches = searchResponse?.query === search.trim();
+  const searchResults = searchResponseMatches ? searchResponse.results : null;
+  const searchError = searchResponseMatches ? searchResponse.error : "";
+  const searchLoading = searchText.length >= 2 && !searchResponseMatches;
+  const locallyFilteredMedicines = searchText
+    ? medicines.filter((medicine) =>
+        [
+          medicine.name,
+          medicine.manufacturerName,
+          medicine.shortComposition1,
+          medicine.shortComposition2,
+        ].some((value) => value?.toLowerCase().includes(searchText))
+      )
+    : medicines;
+  const isShowingSearchResults = searchText.length >= 2 && searchResults !== null;
+  const displayedMedicines = isShowingSearchResults
+    ? searchResults
+    : locallyFilteredMedicines;
 
   return (
     <div className="min-h-screen bg-[#090d0b] px-4 py-10 text-white sm:px-8 lg:px-16">
@@ -164,10 +193,22 @@ function Medicine() {
           </p>
         )}
 
-        {/* Products */}
-        {!loading && !error && (
+        {!loading && searchError && (
+          <p className="py-6 text-center text-red-400">{searchError}</p>
+        )}
 
-          filteredMedicines.length > 0 ? (
+        {/* Products */}
+        {!loading && !error && !searchError && (
+          searchLoading ? (
+            <p className="py-20 text-center text-gray-400">Searching medicines...</p>
+          ) : displayedMedicines.length > 0 ? (
+            isShowingSearchResults ? (
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                {displayedMedicines.map((medicine) => (
+                  <Products key={medicine._id} product={medicine} />
+                ))}
+              </div>
+            ) : (
 
             <InfiniteScroll
               dataLength={medicines.length}
@@ -185,15 +226,15 @@ function Medicine() {
               }
             >
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                {filteredMedicines.map((medicine) => (
+                {displayedMedicines.map((medicine, index) => (
                   <Products
-                    key={medicine._id}
+                    key={`${medicine._id}-${index}`}
                     product={medicine}
                   />
                 ))}
               </div>
             </InfiniteScroll>
-
+            )
 
           ) : (
 
@@ -212,7 +253,6 @@ function Medicine() {
               <button
                 onClick={() => {
                   setSearch("");
-                  setActiveCategory("All Medicines");
                 }}
                 className="mt-5 rounded-lg bg-orange-500 px-5 py-2.5 font-semibold text-black transition hover:bg-orange-600"
               >

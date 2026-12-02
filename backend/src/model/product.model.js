@@ -56,6 +56,17 @@ const medicineSchema = new mongoose.Schema(
   }
 );
 
+// Indexing
+medicineSchema.index({ name: 1 });
+medicineSchema.index({ manufacturerName: 1 });
+medicineSchema.index({ shortComposition1: 1 });
+medicineSchema.index({ shortComposition2: 1 });
+
+medicineSchema.index({
+  isDiscontinued: 1,
+  name: 1,
+});
+
 const Medicine = mongoose.model("Medicine", medicineSchema);
 
 export default Medicine;
