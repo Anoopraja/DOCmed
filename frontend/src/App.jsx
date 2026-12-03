@@ -12,7 +12,7 @@ import UserProfile from "./pages/user/UserProfile.jsx";
 import AdminLogin from "./pages/AdminLogin.jsx";
 import ShopowerProfile from "./pages/user/ShopownerProfile.jsx";
 import AdminProfile from "./pages/user/AdminProfile.jsx";
-
+import CheckOut from "./pages/CheckOut.jsx";
 export default function App() {
   return (
     <div className="min-h-screen bg-docmed-page font-body text-docmed-ink">
@@ -30,6 +30,7 @@ export default function App() {
           <Route path="/adminprofile" element={<AdminProfile />} />
           <Route path="/adminlogin" element={<AdminLogin />} />
           <Route path="/emergency" element={<Emergency />} />
+          <Route path="/checkout" element={<CheckOut />} />
         </Routes>
       </main>
       <Footer />

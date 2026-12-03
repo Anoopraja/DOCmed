@@ -515,7 +515,6 @@ export default function Cart() {
                 className="w-full bg-docmed-primary hover:bg-docmed-primary-hover text-white font-bold py-4 rounded-md flex items-center justify-center gap-2 transition disabled:opacity-50"
               >
                 Proceed to Checkout
-                <ArrowRight size={19} />
               </button>
 
               <div className="flex justify-center items-center gap-2 mt-5 text-docmed-muted text-xs">
