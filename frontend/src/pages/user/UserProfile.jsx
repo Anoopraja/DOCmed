@@ -1,7 +1,5 @@
-
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-
 import {
   UserRound,
   Mail,
@@ -39,7 +37,6 @@ const Profile = () => {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [addresses, setAddresses] = useState([]);
-  // const [saveAdress, setSaveAddress] = useState([])
   const [showAddressModal, setShowAddressModal] = useState(false);
   const [editingAddress, setEditingAddress] = useState(null);
   const [addressLoading, setAddressLoading] = useState(false);

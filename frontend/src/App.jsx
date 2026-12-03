@@ -30,7 +30,7 @@ export default function App() {
           <Route path="/adminprofile" element={<AdminProfile />} />
           <Route path="/adminlogin" element={<AdminLogin />} />
           <Route path="/emergency" element={<Emergency />} />
-          <Route path="/checkout" element={<CheckOut />} />
+          <Route path="/cart/checkout" element={<CheckOut />} />
         </Routes>
       </main>
       <Footer />

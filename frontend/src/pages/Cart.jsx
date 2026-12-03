@@ -510,7 +510,7 @@ export default function Cart() {
               {/* CHECKOUT */}
 
               <button
-                onClick={() => navigate("/checkout")}
+                onClick={() => navigate("checkout")}
                 disabled={cart.length === 0 || actionLoading !== null}
                 className="w-full bg-docmed-primary hover:bg-docmed-primary-hover text-white font-bold py-4 rounded-md flex items-center justify-center gap-2 transition disabled:opacity-50"
               >
