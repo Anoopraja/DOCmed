@@ -127,10 +127,10 @@ const Doctor = () => {
 
         {/* Header */}
         <div className="mb-8">
-          <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-docmed-success">
+          {/* <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-docmed-success">
             <Stethoscope size={18} />
             DOCmed Healthcare
-          </div>
+          </div> */}
 
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
             Consult with Expert{" "}
