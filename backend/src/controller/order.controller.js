@@ -97,7 +97,7 @@ export const bookOrder = async (req, res) => {
                 });
             }
 
-            const medicine = await Medicine.findById(productId);
+            const medicine = await Medicine.findById(productId).lean();
 
             if (!medicine || medicine.isDiscontinued === true) {
                 return res.status(404).json({
@@ -109,7 +109,7 @@ export const bookOrder = async (req, res) => {
             // Handle imported prices such as "₹1,234.50" as well as numbers.
             const rawPrice = medicine.price ?? medicine["price(₹)"] ?? medicine.sellingPrice;
             const normalizedPrice = typeof rawPrice === "string"
-                ? rawPrice.replace(/,/g, "").replace(/[^\d.-]/g, "")
+                ? rawPrice.trim().replace(/^(?:₹|INR|Rs\.?)\s*/i, "").replace(/,/g, "").replace(/[^\d.-]/g, "")
                 : rawPrice;
             const price = normalizedPrice === "" || normalizedPrice === undefined
                 ? Number.NaN

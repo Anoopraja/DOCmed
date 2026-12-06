@@ -3,6 +3,8 @@ import dotenv from "dotenv";
 import jwt from 'jsonwebtoken'
 import User from "../model/user.model.js"
 import Product from '../model/product.model.js'
+import mongoose from "mongoose";
+import Order from "../model/order.model.js";
 
 
 dotenv.config();
@@ -173,8 +175,83 @@ const shopownerLogout = (req, res) => {
         });
     }
 }
+
+const getShopownerOrders = async (req, res) => {
+    try {
+        const orders = await Order.find()
+            .populate("userId", "username gmail phone")
+            .sort({ createdAt: -1 });
+
+        return res.status(200).json({
+            success: true,
+            count: orders.length,
+            orders
+        });
+    } catch (error) {
+        console.error("Get shopowner orders error:", error);
+        return res.status(500).json({
+            success: false,
+            message: "Failed to fetch orders"
+        });
+    }
+};
+
+const updateShopownerOrderStatus = async (req, res) => {
+    try {
+        const { orderId } = req.params;
+        const requestedStatus = req.body.status;
+        const orderStatus = requestedStatus === "rejected" ? "cancelled" : requestedStatus;
+
+        if (!mongoose.Types.ObjectId.isValid(orderId)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid order ID"
+            });
+        }
+
+        if (!["accepted", "cancelled"].includes(orderStatus)) {
+            return res.status(400).json({
+                success: false,
+                message: "Shop owners can accept or reject pending orders"
+            });
+        }
+
+        const order = await Order.findById(orderId);
+        if (!order) {
+            return res.status(404).json({
+                success: false,
+                message: "Order not found"
+            });
+        }
+
+        if (order.orderStatus !== "pending") {
+            return res.status(409).json({
+                success: false,
+                message: "Only pending orders can be updated"
+            });
+        }
+
+        order.orderStatus = orderStatus;
+        await order.save();
+
+        return res.status(200).json({
+            success: true,
+            message: "Order status updated successfully",
+            order
+        });
+    } catch (error) {
+        console.error("Update shopowner order status error:", error);
+        return res.status(500).json({
+            success: false,
+            message: "Failed to update order status"
+        });
+    }
+};
+
 export {
     shopownerRegister,
     shopownerLogin,
-    shopownerLogout
+    shopownerLogout,
+    getShopownerOrders,
+    updateShopownerOrderStatus
 }

@@ -22,6 +22,22 @@ import {
 
 import api from "../../../api/api.js";
 
+const getOrderStatus = (order) => order.orderStatus || order.status || "pending";
+const getOrderUser = (order) => order.userId || order.user || {};
+const getDeliveryAddress = (order) => {
+  const address = order.deliveryAddress || order.address;
+  if (!address) return "Address not available";
+  if (typeof address === "string") return address;
+
+  return [
+    address.fullName,
+    address.addressLine,
+    [address.city, address.state, address.pincode].filter(Boolean).join(", "),
+    address.landmark,
+    address.phone,
+  ].filter(Boolean).join(" | ") || "Address not available";
+};
+
 const ShopownerProfile = () => {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -71,19 +87,20 @@ const ShopownerProfile = () => {
       await api.patch(`/shopowner/orders/${orderId}/status`, {
         status,
       });
+      const savedStatus = status === "rejected" ? "cancelled" : status;
 
       // Update local state after successful API response
       setOrders((previousOrders) =>
         previousOrders.map((order) =>
           order._id === orderId
-            ? { ...order, status }
+            ? { ...order, orderStatus: savedStatus }
             : order
         )
       );
 
       setSelectedOrder((previousOrder) =>
         previousOrder?._id === orderId
-          ? { ...previousOrder, status }
+          ? { ...previousOrder, orderStatus: savedStatus }
           : previousOrder
       );
     } catch (err) {
@@ -97,30 +114,23 @@ const ShopownerProfile = () => {
   };
 
   // Dashboard statistics
-  const pendingCount = orders.filter(
-    (order) => order.status === "pending"
-  ).length;
+  const pendingCount = orders.filter((order) => getOrderStatus(order) === "pending").length;
 
-  const acceptedCount = orders.filter(
-    (order) => order.status === "accepted"
-  ).length;
+  const acceptedCount = orders.filter((order) => getOrderStatus(order) === "accepted").length;
 
-  const rejectedCount = orders.filter(
-    (order) => order.status === "rejected"
-  ).length;
+  const cancelledCount = orders.filter((order) => getOrderStatus(order) === "cancelled").length;
 
-  const completedCount = orders.filter(
-    (order) => order.status === "completed"
-  ).length;
+  const deliveredCount = orders.filter((order) => getOrderStatus(order) === "delivered").length;
 
   // Filter orders
   const filteredOrders = useMemo(() => {
     return orders.filter((order) => {
       const matchesTab =
-        activeTab === "all" || order.status === activeTab;
+        activeTab === "all" || getOrderStatus(order) === activeTab;
 
+      const customer = getOrderUser(order);
       const customerName =
-        order.user?.username || order.customerName || "";
+        customer.username || order.customerName || "";
 
       const orderId = order._id || "";
 
@@ -155,11 +165,18 @@ const ShopownerProfile = () => {
       bg: "bg-docmed-primary/10",
     },
     {
-      title: "Rejected Orders",
-      value: rejectedCount,
+      title: "Cancelled Orders",
+      value: cancelledCount,
       icon: XCircle,
       color: "text-red-400",
       bg: "bg-red-400/10",
+    },
+    {
+      title: "Delivered Orders",
+      value: deliveredCount,
+      icon: CheckCircle,
+      color: "text-blue-400",
+      bg: "bg-blue-400/10",
     },
   ];
 
@@ -167,17 +184,17 @@ const ShopownerProfile = () => {
     { label: "All Orders", value: "all" },
     { label: "Pending", value: "pending" },
     { label: "Accepted", value: "accepted" },
-    { label: "Rejected", value: "rejected" },
-    { label: "Completed", value: "completed" },
+    { label: "Cancelled", value: "cancelled" },
+    { label: "Delivered", value: "delivered" },
   ];
 
   const getStatusStyle = (status) => {
     switch (status) {
       case "accepted":
         return "bg-docmed-primary/10 text-docmed-primary border-docmed-primary/20";
-      case "rejected":
+      case "cancelled":
         return "bg-red-500/10 text-red-400 border-red-500/20";
-      case "completed":
+      case "delivered":
         return "bg-blue-500/10 text-blue-400 border-blue-500/20";
       default:
         return "bg-docmed-primary/10 text-docmed-primary border-orange-500/20";
@@ -240,7 +257,7 @@ const ShopownerProfile = () => {
         )}
 
         {/* STATISTICS */}
-        <section className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <section className="grid grid-cols-2 gap-4 lg:grid-cols-4 xl:grid-cols-5">
           {stats.map((stat) => {
             const Icon = stat.icon;
 
@@ -269,7 +286,6 @@ const ShopownerProfile = () => {
 
         {/* ORDER MANAGEMENT */}
         <section className="mt-12">
-
           <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
             <div>
               <h2 className="text-2xl font-bold">
@@ -355,9 +371,9 @@ const ShopownerProfile = () => {
                     </div>
 
                     <span
-                      className={`rounded-full border px-3 py-1.5 text-xs font-bold capitalize ${getStatusStyle(order.status)}`}
+                      className={`rounded-full border px-3 py-1.5 text-xs font-bold capitalize ${getStatusStyle(getOrderStatus(order))}`}
                     >
-                      {order.status}
+                      {getOrderStatus(order)}
                     </span>
                   </div>
 
@@ -375,13 +391,13 @@ const ShopownerProfile = () => {
                       </p>
 
                       <h4 className="font-semibold">
-                        {order.user?.username ||
+                        {getOrderUser(order).username ||
                           order.customerName ||
                           "Customer"}
                       </h4>
 
                       <p className="mt-1 text-xs text-docmed-muted">
-                        {order.user?.gmail || order.customerEmail || ""}
+                        {getOrderUser(order).gmail || order.customerEmail || ""}
                       </p>
                     </div>
                   </div>
@@ -400,7 +416,8 @@ const ShopownerProfile = () => {
                         >
                           <div className="min-w-0">
                             <p className="truncate font-medium">
-                              {item.product?.name ||
+                              {item.itemName ||
+                                item.product?.name ||
                                 item.name ||
                                 "Medicine"}
                             </p>
@@ -430,17 +447,14 @@ const ShopownerProfile = () => {
                     <div className="flex items-start gap-2 text-sm text-docmed-muted">
                       <MapPin size={17} className="mt-0.5 shrink-0 text-docmed-primary" />
                       <span>
-                        {order.address?.fullAddress ||
-                          order.address?.address ||
-                          order.deliveryAddress ||
-                          "Address not available"}
+                        {getDeliveryAddress(order)}
                       </span>
                     </div>
 
-                    {order.user?.phone && (
+                    {(order.deliveryAddress?.phone || getOrderUser(order).phone) && (
                       <div className="flex items-center gap-2 text-sm text-docmed-muted">
                         <Phone size={16} className="text-docmed-primary" />
-                        {order.user.phone}
+                        {order.deliveryAddress?.phone || getOrderUser(order).phone}
                       </div>
                     )}
 
@@ -474,7 +488,7 @@ const ShopownerProfile = () => {
                       View Order Details
                     </button>
 
-                    {order.status === "pending" && (
+                    {getOrderStatus(order) === "pending" && (
                       <>
                         <button
                           onClick={() =>
@@ -545,7 +559,7 @@ const ShopownerProfile = () => {
                 <div className="rounded-md bg-docmed-page p-4">
                   <p className="text-xs text-docmed-muted">Customer</p>
                   <p className="mt-1 font-semibold">
-                    {selectedOrder.user?.username ||
+                    {getOrderUser(selectedOrder).username ||
                       selectedOrder.customerName ||
                       "Customer"}
                   </p>
@@ -554,10 +568,7 @@ const ShopownerProfile = () => {
                 <div className="rounded-md bg-docmed-page p-4">
                   <p className="text-xs text-docmed-muted">Delivery Address</p>
                   <p className="mt-1 text-sm">
-                    {selectedOrder.address?.fullAddress ||
-                      selectedOrder.address?.address ||
-                      selectedOrder.deliveryAddress ||
-                      "Address not available"}
+                    {getDeliveryAddress(selectedOrder)}
                   </p>
                 </div>
 
@@ -573,7 +584,7 @@ const ShopownerProfile = () => {
                     >
                       <div>
                         <p className="text-sm font-semibold">
-                          {item.product?.name || item.name || "Medicine"}
+                          {item.itemName || item.product?.name || item.name || "Medicine"}
                         </p>
 
                         <p className="mt-1 text-xs text-docmed-muted">
@@ -599,13 +610,13 @@ const ShopownerProfile = () => {
                   <span className="text-sm text-docmed-muted">Current Status</span>
 
                   <span
-                    className={`rounded-full border px-3 py-1.5 text-xs font-bold capitalize ${getStatusStyle(selectedOrder.status)}`}
+                    className={`rounded-full border px-3 py-1.5 text-xs font-bold capitalize ${getStatusStyle(getOrderStatus(selectedOrder))}`}
                   >
-                    {selectedOrder.status}
+                    {getOrderStatus(selectedOrder)}
                   </span>
                 </div>
 
-                {selectedOrder.status === "pending" && (
+                {getOrderStatus(selectedOrder) === "pending" && (
                   <div className="grid grid-cols-2 gap-3 pt-2">
                     <button
                       onClick={() =>
