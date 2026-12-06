@@ -227,4 +227,4 @@ const getAllUser = async (req, res) => {
 };
 
 
-export { adminRegister, adminLogin, getCurrentAdmin, adminLogout, getAllUser };
+export { adminRegister, adminLogin, getCurrentAdmin, adminLogout, getAllUser }; 

@@ -91,6 +91,17 @@ const AdminProfile = () => {
     fetchDashboard();
   }, []);
 
+   const fetchAllUser = async () => {
+    try {
+      const response = await api.get("admin/alluser")
+      return response.data.users;
+    }catch (error) {
+      console.error("Error fetching users:", error);
+    }
+   }
+   useEffect(() => {
+    fetchAllUser()
+   },[])
   // Admin logout
   const handleLogout = async () => {
     try {

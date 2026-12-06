@@ -35,7 +35,7 @@ const Navbar = () => {
             setUser(data.user);
             return;
           }
-        } catch (error) {
+        } catch {
           // Continue to shopowner check
         }
 
@@ -47,7 +47,7 @@ const Navbar = () => {
             setUser(data.user);
             return;
           }
-        } catch (error) {
+        } catch {
           // Continue to admin check
         }
 
@@ -55,11 +55,12 @@ const Navbar = () => {
         try {
           const { data } = await api.get("/admin/me");
 
-          if (active && data.success) {
-            setUser(data.user);
+          const admin = data.admin || data.user;
+          if (active && data.success && admin) {
+            setUser({ ...admin, role: admin.role || "admin" });
             return;
           }
-        } catch (error) {
+        } catch {
           // No authenticated user
         }
 
@@ -67,7 +68,7 @@ const Navbar = () => {
           setUser(null);
           setCartCount(0);
         }
-      } catch (error) {
+      } catch {
         if (active) {
           setUser(null);
           setCartCount(0);
