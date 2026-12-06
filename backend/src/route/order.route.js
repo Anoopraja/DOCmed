@@ -1,11 +1,19 @@
 import express from "express";
-import { bookOrder, orderCancel, orderAccept } from "../controller/order.controller.js";
+import {
+  bookOrder,
+  getMyOrders,
+  getOrderById,
+  cancelOrder,
+//   getAllOrders,
+//   updateOrderStatus
+} from  "../controller/order.controller.js";
 import authMiddleware from "../middleware/auth.middleware.js";
 
 const route = express.Router();
 
 route.post("/book", authMiddleware, bookOrder);
-route.put("/cancel/:orderId", authMiddleware, orderCancel);
-route.put("/accept/:orderId", authMiddleware, orderAccept);
+route.get("/myorders", authMiddleware, getMyOrders);
+route.get("/:orderId", authMiddleware, getOrderById);
+route.put("/cancel/:orderId", authMiddleware, cancelOrder);
 
 export default route;
