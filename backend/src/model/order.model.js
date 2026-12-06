@@ -98,7 +98,20 @@ const orderSchema = new mongoose.Schema(
       }
     ],
 
-    // Total order amount
+    subtotalAmount: {
+      type: Number,
+      required: true,
+      min: 0
+    },
+
+    deliveryFee: {
+      type: Number,
+      required: true,
+      min: 0,
+      default: 0
+    },
+
+    // Total order amount, including delivery
     totalAmount: {
       type: Number,
       required: true,
