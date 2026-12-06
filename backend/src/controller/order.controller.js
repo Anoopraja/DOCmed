@@ -27,21 +27,45 @@ export const bookOrder = async (req, res) => {
             });
         }
 
-        // Resolve the address from the authenticated user's saved addresses.
-        const user = await User.findById(userId);
+        // Resolve the embedded address by its nested _id and authenticated owner.
+        const user = await User.findOne(
+            {
+                _id: userId,
+                addresses: { $elemMatch: { _id: new mongoose.Types.ObjectId(addressId) } }
+            },
+            { "addresses.$": 1 }
+        );
 
         if (!user) {
             return res.status(404).json({
                 success: false,
-                message: "User not found"
+                message: "Saved delivery address not found for this user"
             });
         }
 
-        const deliveryAddress = user.addresses.id(addressId);
+        const deliveryAddress = user.addresses[0];
         if (!deliveryAddress) {
             return res.status(404).json({
                 success: false,
                 message: "Saved delivery address not found"
+            });
+        }
+
+        const requiredAddressFields = [
+            "fullName",
+            "phone",
+            "addressLine",
+            "city",
+            "state",
+            "pincode"
+        ];
+        const missingAddressField = requiredAddressFields.find(
+            (field) => !deliveryAddress[field]
+        );
+        if (missingAddressField) {
+            return res.status(400).json({
+                success: false,
+                message: "Selected saved address is incomplete. Please update it in your profile."
             });
         }
 
@@ -82,9 +106,14 @@ export const bookOrder = async (req, res) => {
                 });
             }
 
-            // Actual medicine dataset price field
-            const price = Number(medicine.price ?? medicine["price(₹)"]);
-
+            // Handle imported prices such as "₹1,234.50" as well as numbers.
+            const rawPrice = medicine.price ?? medicine["price(₹)"] ?? medicine.sellingPrice;
+            const normalizedPrice = typeof rawPrice === "string"
+                ? rawPrice.replace(/,/g, "").replace(/[^\d.-]/g, "")
+                : rawPrice;
+            const price = normalizedPrice === "" || normalizedPrice === undefined
+                ? Number.NaN
+                : Number(normalizedPrice);
             if (!Number.isFinite(price) || price < 0) {
                 return res.status(400).json({
                     success: false,
@@ -138,7 +167,7 @@ export const bookOrder = async (req, res) => {
             cartCleared = false;
             console.error("Order created but cart could not be cleared:", error);
         }
-        
+
 
         return res.status(201).json({
             success: true,

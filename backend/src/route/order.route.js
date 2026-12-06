@@ -1,12 +1,12 @@
 import express from "express";
 import {
-  bookOrder,
-  getMyOrders,
-  getOrderById,
-  cancelOrder,
-//   getAllOrders,
-//   updateOrderStatus
-} from  "../controller/order.controller.js";
+    bookOrder,
+    getMyOrders,
+    getOrderById,
+    cancelOrder,
+    getAllOrders,
+    updateOrderStatus
+} from "../controller/order.controller.js";
 import authMiddleware from "../middleware/auth.middleware.js";
 
 const route = express.Router();
@@ -15,5 +15,6 @@ route.post("/book", authMiddleware, bookOrder);
 route.get("/myorders", authMiddleware, getMyOrders);
 route.get("/:orderId", authMiddleware, getOrderById);
 route.put("/cancel/:orderId", authMiddleware, cancelOrder);
-
+route.get("/all", authMiddleware, getAllOrders);
+// route.put("/status/:orderId", authMiddleware, updateOrderStatus);
 export default route;
