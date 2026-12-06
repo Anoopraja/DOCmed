@@ -11,6 +11,7 @@ import Emergency from "./pages/Emergency.jsx";
 import UserProfile from "./pages/user/UserProfile.jsx";
 import AdminLogin from "./pages/AdminLogin.jsx";
 import ShopowerProfile from "./pages/user/ShopownerProfile.jsx";
+import OrderInfo from "./pages/OrderInfo.jsx";
 import AdminProfile from "./pages/user/AdminProfile.jsx";
 export default function App() {
   return (
@@ -28,6 +29,7 @@ export default function App() {
           <Route path="/shopownerprofile" element={<ShopowerProfile />} />
           <Route path="/adminprofile" element={<AdminProfile />} />
           <Route path="/adminlogin" element={<AdminLogin />} />
+          <Route path="/order" element={<OrderInfo />} />
           <Route path="/emergency" element={<Emergency />} />
         </Routes>
       </main>

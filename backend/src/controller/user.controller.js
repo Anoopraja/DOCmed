@@ -346,6 +346,24 @@ const userLogout = async (req, res) => {
   }
 };
 
+const getMyOrders = async (req, res) => {
+  try {
+    const { user } = req;
+    const orderList = await Order.find({ userId: req.user._id }).sort({ createdAt: -1 });
+    return res.status(200).json({
+      success: true,
+      message: "Orders retrieved successfully",
+      data: orderList
+    });
+  }
+  catch (error){
+    return res.status(500).json({
+      success: false,
+      message: error.message
+    });
+  }
+}
+
 
 // const bookOrder =  async (req,res) => {
 //     try {
@@ -364,4 +382,5 @@ export {
   getCurrentUser,
   updateProfile,
   userLogout,
+  getMyOrders
 };
