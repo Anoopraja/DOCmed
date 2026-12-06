@@ -1,63 +1,122 @@
-import mongoose from 'mongoose';
-
-const orderSchema = new mongoose.Schema({
-
-    shopName: {
-        type: String,
-        required: true
-    },
-    orderId: {
-        type: String,
-        required: true
-    },
+import mongoose from "mongoose";
+const orderSchema = new mongoose.Schema(
+  {
+    // Order status
     orderStatus: {
-        type: String,
-        required: true,
-        enum: ['pending', 'processing', 'shipped', 'delivered', 'cancelled', 'accepted'],
-        default: 'pending'
+      type: String,
+      enum: [
+        "pending",
+        "accepted",
+        "processing",
+        "shipped",
+        "delivered",
+        "cancelled"
+      ],
+      default: "pending"
     },
-    paymentMethod:{
-        type:String,
-        require: true,
-        enum:['cod', 'upi']
+
+    // Payment details
+    paymentMethod: {
+      type: String,
+      enum: ["cod", "upi"],
+      required: true
     },
+
+    paymentStatus: {
+      type: String,
+      enum: ["pending", "paid", "failed", "refunded"],
+      default: "pending"
+    },
+
+    // One delivery address per order
     deliveryAddress: {
+      fullName: {
         type: String,
         required: true
-    },
-    totalAmount: {
-        type: Number,
+      },
+      phone: {
+        type: String,
         required: true
+      },
+      addressLine: {
+        type: String,
+        required: true
+      },
+      city: {
+        type: String,
+        required: true
+      },
+      state: {
+        type: String,
+        required: true
+      },
+      pincode: {
+        type: String,
+        required: true
+      },
+      landmark: {
+        type: String,
+        default: ""
+      },
+      addressType: {
+        type: String,
+        enum: ["Home", "Work", "Other"],
+        default: "Home"
+      }
     },
+
+    // Multiple medicines in one order
     items: [
-        {
-            itemName: {
-                type: String,
-                required: true
-            },
-            quantity: {
-                type: Number,
-                required: true
-            },
-            price: {
-                type: Number,
-                required: true
-            },
-            imageUrl: {
-                type: String,
-                required: true
-            }
+      {
+        productId: {
+          type: mongoose.Schema.Types.ObjectId,
+          ref: "Medicine",
+          required: true
+        },
+
+        itemName: {
+          type: String,
+          required: true
+        },
+
+        quantity: {
+          type: Number,
+          required: true,
+          min: 1
+        },
+
+        price: {
+          type: Number,
+          required: true,
+          min: 0
+        },
+
+        imageUrl: {
+          type: String,
+          default: ""
         }
+      }
     ],
+
+    // Total order amount
+    totalAmount: {
+      type: Number,
+      required: true,
+      min: 0
+    },
+
+    // User who placed the order
     userId: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: 'User',
-        required: true
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: true
     }
+  },
+  {
+    timestamps: true
+  }
+);
 
-
-}, { timestamps: true });
-
-const Order = mongoose.model('Order', orderSchema);
+const Order = mongoose.model("Order", orderSchema);
 
 export default Order;
