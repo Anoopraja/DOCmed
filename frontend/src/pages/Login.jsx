@@ -289,7 +289,7 @@ export default function Login() {
             </form>
 
             {/* Signup */}
-            <div className="text-center mt-8">
+            <div className="text-center mt-8 mb-5">
               <p className="text-sm text-docmed-muted">
                 Don't have an account?{" "}
                 <Link
@@ -301,8 +301,8 @@ export default function Login() {
               </p>
             </div>
             <Link
-            to="/adminlogin"
-            className="text-center pt-20"
+              to="/adminlogin"
+              className="text-center pt-10"
             >
               <p className="text-sm text-docmed-muted">
                 Are you an admin?{" "}
