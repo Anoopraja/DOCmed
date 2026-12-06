@@ -19,6 +19,7 @@ import {
   Save,
   MapPin,
   CheckCircle,
+  Trash2,
 } from "lucide-react";
 
 import api from "../../../api/api.js";
@@ -100,6 +101,58 @@ const Profile = () => {
 
     setShowAddressModal(true);
   };
+
+  const handleAddressChange = (event) => {
+    const { name, value } = event.target;
+    setAddressForm((current) => ({ ...current, [name]: value }));
+  };
+
+  const persistAddresses = async (nextAddresses, successMessage) => {
+    try {
+      setAddressLoading(true);
+      setError("");
+      setSuccess("");
+
+      const { data } = await api.patch(`/user/updateprofile/${user._id}`, {
+        addresses: nextAddresses,
+      });
+
+      if (!data.success) {
+        throw new Error(data.message || "Address update failed.");
+      }
+
+      setUser(data.data);
+      setAddresses(data.data.addresses || []);
+      setShowAddressModal(false);
+      setSuccess(successMessage);
+    } catch (err) {
+      setError(err.response?.data?.message || err.message || "Unable to save address.");
+    } finally {
+      setAddressLoading(false);
+    }
+  };
+
+  const saveAddress = async (event) => {
+    event.preventDefault();
+
+    const nextAddresses = editingAddress
+      ? addresses.map((address) =>
+          address._id === editingAddress._id
+            ? { ...address, ...addressForm }
+            : address
+        )
+      : [...addresses, addressForm];
+
+    await persistAddresses(
+      nextAddresses,
+      editingAddress ? "Address updated successfully." : "Address saved successfully."
+    );
+  };
+
+  const deleteAddress = async (addressId) => {
+    const nextAddresses = addresses.filter((address) => address._id !== addressId);
+    await persistAddresses(nextAddresses, "Address deleted successfully.");
+  };
   // Fetch logged-in user profile
   const getProfile = async () => {
     try {
@@ -110,6 +163,7 @@ const Profile = () => {
 
       if (data.success) {
         setUser(data.user);
+        setAddresses(Array.isArray(data.user.addresses) ? data.user.addresses : []);
         initializeForm(data.user);
       } else {
         setError(data.message || "Unable to load profile.");
@@ -146,7 +200,7 @@ const Profile = () => {
       setError("");
       setSuccess("");
 
-      const { data } = await api.put(
+      const { data } = await api.patch(
         `/user/updateprofile/${user._id}`,
         formData
       );
@@ -156,6 +210,7 @@ const Profile = () => {
       }
 
       setUser(data.data);
+      setAddresses(Array.isArray(data.data.addresses) ? data.data.addresses : []);
       initializeForm(data.data);
 
       setIsEditing(false);

@@ -9,8 +9,10 @@ import {
   Truck,
   ShoppingBag,
   Tag,
+  CreditCard,
+  Banknote,
 } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import api from "../../api/api.js";
 
 const getProduct = (item) => {
@@ -31,12 +33,15 @@ const getPrice = (item) => {
 };
 
 export default function Cart() {
-  const navigate = useNavigate();
-
+  const [paymentMethod, setPaymentMethod] = useState("cod");
   const [cart, setCart] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [actionLoading, setActionLoading] = useState(null);
+  const [savedAddresses, setSavedAddresses] = useState([]);
+  const [selectedAddressId, setSelectedAddressId] = useState("");
+  const [ordering, setOrdering] = useState(false);
+  const [placedOrder, setPlacedOrder] = useState(null);
 
   // =========================
   // GET ALL CART ITEMS
@@ -76,6 +81,22 @@ export default function Cart() {
         }
       });
 
+    api.get("/user/me")
+      .then(({ data }) => {
+        if (active) {
+          const addresses = Array.isArray(data.user?.addresses)
+            ? data.user.addresses
+            : [];
+          setSavedAddresses(addresses);
+          setSelectedAddressId(addresses[0]?._id || "");
+        }
+      })
+      .catch((profileError) => {
+        if (active) {
+          setError(profileError.response?.data?.message || "Unable to load your saved addresses.");
+        }
+      });
+
     return () => {
       active = false;
     };
@@ -94,6 +115,32 @@ export default function Cart() {
   const deliveryFee = subtotal === 0 || subtotal >= 499 ? 0 : 40;
 
   const total = subtotal + deliveryFee;
+
+  const placeOrder = async (event) => {
+    event.preventDefault();
+    if (!selectedAddressId) {
+      setError("Add and select a saved delivery address before placing your order.");
+      return;
+    }
+
+    setOrdering(true);
+    setError("");
+
+    try {
+      const { data } = await api.post("/order/book", {
+        addressId: selectedAddressId,
+        paymentMethod,
+      });
+
+      setPlacedOrder(data.order);
+      setCart([]);
+    } catch (orderError) {
+      console.error("Place order error:", orderError);
+      setError(orderError.response?.data?.message || "Unable to place your order.");
+    } finally {
+      setOrdering(false);
+    }
+  };
 
   // =========================
   // UPDATE QUANTITY
@@ -238,7 +285,27 @@ export default function Cart() {
 
       {/* EMPTY CART */}
 
-      {cart.length === 0 ? (
+      {placedOrder ? (
+        <div className="max-w-xl mx-auto text-center py-20">
+          <div className="w-24 h-24 rounded-full bg-docmed-surface flex items-center justify-center mx-auto mb-6">
+            <ShieldCheck size={42} className="text-docmed-success" />
+          </div>
+          <h2 className="text-2xl font-bold mb-3">Order placed successfully</h2>
+          <p className="text-docmed-muted mb-2">
+            Your order has been saved. Order ID: {placedOrder._id}
+          </p>
+          <p className="text-docmed-ink font-semibold mb-7">
+            Total: ₹{Number(placedOrder.totalAmount).toFixed(2)}
+          </p>
+          <Link
+            to="/medicines"
+            className="inline-flex items-center gap-2 bg-docmed-primary hover:bg-docmed-primary-hover text-white px-7 py-3 rounded-md font-bold transition"
+          >
+            Continue Shopping
+            <ArrowRight size={18} />
+          </Link>
+        </div>
+      ) : cart.length === 0 ? (
 
         <div className="max-w-xl mx-auto text-center py-20">
 
@@ -506,15 +573,130 @@ export default function Cart() {
                 </button>
 
               </div>
+              {/* PAYMENT METHOD */}
+
+              <div className="mb-6">
+                <h3 className="font-semibold text-sm mb-3">Delivery Address</h3>
+                {savedAddresses.length > 0 ? (
+                  <>
+                    <select
+                      value={selectedAddressId}
+                      onChange={(event) => setSelectedAddressId(event.target.value)}
+                      className="w-full rounded-md border border-docmed-line bg-docmed-surface-low px-3 py-3 text-sm outline-none focus:border-docmed-success"
+                    >
+                      {savedAddresses.map((address) => (
+                        <option key={address._id} value={address._id}>
+                          {address.addressType}: {address.fullName}, {address.addressLine}, {address.city}
+                        </option>
+                      ))}
+                    </select>
+                    {savedAddresses
+                      .filter((address) => address._id === selectedAddressId)
+                      .map((address) => (
+                        <p key={address._id} className="mt-2 text-xs leading-5 text-docmed-muted">
+                          {address.phone}<br />
+                          {address.addressLine}, {address.city}, {address.state} {address.pincode}
+                          {address.landmark ? `, ${address.landmark}` : ""}
+                        </p>
+                      ))}
+                  </>
+                ) : (
+                  <div className="rounded-md border border-docmed-line bg-docmed-surface-low p-4 text-sm">
+                    <p className="text-docmed-muted">No saved delivery address found.</p>
+                    <Link to="/userprofile" className="mt-2 inline-flex items-center gap-1 font-semibold text-docmed-primary">
+                      Add an address to your profile <ArrowRight size={15} />
+                    </Link>
+                  </div>
+                )}
+              </div>
+
+              {/* PAYMENT METHOD */}
+
+              <div className="mb-6">
+
+                <h3 className="font-semibold text-sm mb-3">
+                  Select Payment Method
+                </h3>
+
+                <div className="space-y-3">
+
+                  {/* CASH ON DELIVERY */}
+
+                  <button
+                    type="button"
+                    onClick={() => setPaymentMethod("cod")}
+                    className={`w-full flex items-center justify-between p-4 rounded-md border transition ${paymentMethod === "cod"
+                      ? "border-docmed-success bg-docmed-success/10"
+                      : "border-docmed-line bg-docmed-surface-low"
+                      }`}
+                  >
+                    <div className="flex items-center gap-3">
+
+                      <Banknote
+                        size={22}
+                        className="text-docmed-success"
+                      />
+
+                      <div className="text-left">
+                        <p className="font-semibold text-sm">
+                          Cash on Delivery
+                        </p>
+                        <p className="text-xs text-docmed-muted mt-1">
+                          Pay when your order arrives
+                        </p>
+                      </div>
+
+                    </div>
+
+                    <div className={`w-4 h-4 rounded-full border-2 ${paymentMethod === "cod"
+                      ? "border-docmed-success bg-docmed-success"
+                      : "border-docmed-muted"
+                      }`} />
+
+                  </button>
+
+                  {/* UPI */}
+
+                  <div className="w-full flex items-center justify-between p-4 rounded-md border border-docmed-line opacity-50 cursor-not-allowed">
+
+                    <div className="flex items-center gap-3">
+
+                      <CreditCard
+                        size={22}
+                        className="text-docmed-muted"
+                      />
+
+                      <div className="text-left">
+                        <p className="font-semibold text-sm">
+                          UPI / Online Payment
+                        </p>
+
+                        <p className="text-xs text-docmed-muted mt-1">
+                          Currently unavailable
+                        </p>
+                      </div>
+
+                    </div>
+
+                    <span className="text-xs text-docmed-muted">
+                      Coming soon
+                    </span>
+
+                  </div>
+
+                </div>
+
+              </div>
 
               {/* CHECKOUT */}
 
               <button
-                onClick={() => navigate("checkout")}
-                disabled={cart.length === 0 || actionLoading !== null}
+                type="button"
+                onClick={placeOrder}
+                disabled={cart.length === 0 || actionLoading !== null || ordering}
                 className="w-full bg-docmed-primary hover:bg-docmed-primary-hover text-white font-bold py-4 rounded-md flex items-center justify-center gap-2 transition disabled:opacity-50"
               >
-                Proceed to Checkout
+                {ordering ? "Placing order..." : "Order Now"}
               </button>
 
               <div className="flex justify-center items-center gap-2 mt-5 text-docmed-muted text-xs">
@@ -528,6 +710,9 @@ export default function Cart() {
             </div>
 
           </div>
+
+
+
 
         </div>
       )}

@@ -203,6 +203,7 @@ const getCurrentUser = async (req, res) => {
     return res.status(200).json({
       success: true,
       user: {
+        _id: user._id,
         id: user._id,
         username: user.username,
         gmail: user.gmail,
@@ -223,115 +224,19 @@ const getCurrentUser = async (req, res) => {
 };
 
 
-// =====================================
-// 4. GET ALL USERS
-// =====================================
 
-
-
-
-// =====================================
-// 5. UPDATE USER PROFILE
-// =====================================
-
-// const updateProfile = async (req, res) => {
-//   try {
-//     // Auth middleware must attach the logged-in user
-//     const userId = req.user._id;
-
-//     // Only allow these fields to be updated
-//     const allowedFields = [
-//       "username",
-//       "phone",
-//       "profileImage",
-//       "addresses"
-//     ];
-
-//     const updateData = {};
-
-//     for (const field of allowedFields) {
-//       if (req.body[field] !== undefined) {
-//         updateData[field] = req.body[field];
-//       }
-//     }
-
-//     if (updateData.username !== undefined) {
-//       updateData.username = updateData.username.trim();
-
-//       if (!updateData.username) {
-//         return res.status(400).json({
-//           success: false,
-//           message: "Username cannot be empty",
-//         });
-//       }
-//     }
-
-//     if (updateData.phone !== undefined) {
-//       updateData.phone = updateData.phone.trim();
-
-//       if (!updateData.phone) {
-//         return res.status(400).json({
-//           success: false,
-//           message: "Phone cannot be empty",
-//         });
-//       }
-
-//       const existingPhone = await User.findOne({
-//         phone: updateData.phone,
-//         _id: { $ne: userId },
-//       });
-
-//       if (existingPhone) {
-//         return res.status(409).json({
-//           success: false,
-//           message: "Phone number already registered",
-//         });
-//       }
-//     }
-
-//     if (Object.keys(updateData).length === 0) {
-//       return res.status(400).json({
-//         success: false,
-//         message: "No valid profile fields provided",
-//       });
-//     }
-
-//     const user = await User.findByIdAndUpdate(
-//       userId,
-//       { $set: updateData },
-//       {
-//         new: true,
-//         runValidators: true,
-//       }
-//     ).select("-password");
-
-//     if (!user) {
-//       return res.status(404).json({
-//         success: false,
-//         message: "User not found",
-//       });
-//     }
-
-//     return res.status(200).json({
-//       success: true,
-//       message: "Profile updated successfully",
-//       data: user,
-//     });
-
-//   } catch (error) {
-//     console.error("UPDATE PROFILE ERROR:", error);
-
-//     return res.status(500).json({
-//       success: false,
-//       message: error.message,
-//     });
-//   }
-// };
 const updateProfile = async (req, res) => {
   try {
     const { id } = req.params;
 
-    const { username, gmail, phone, profileImage } = req.body;
+    const { username, gmail, phone, profileImage, addresses } = req.body;
+
+    if (req.user._id.toString() !== id) {
+      return res.status(403).json({
+        success: false,
+        message: "You can only update your own profile",
+      });
+    }
 
     // Allowed fields only
     const updateData = {};
@@ -352,8 +257,14 @@ const updateProfile = async (req, res) => {
       updateData.profileImage = profileImage;
     }
     if (addresses !== undefined) {
-      updateData.addresses = addresses;
+      if (!Array.isArray(addresses)) {
+        return res.status(400).json({
+          success: false,
+          message: "Addresses must be an array",
+        });
       }
+      updateData.addresses = addresses;
+    }
 
     if (Object.keys(updateData).length === 0) {
       return res.status(400).json({

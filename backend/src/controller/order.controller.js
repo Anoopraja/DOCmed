@@ -3,32 +3,14 @@ import mongoose from "mongoose";
 import Order from "../model/order.model.js";
 import Medicine from "../model/product.model.js";
 import User from "../model/user.model.js";
+import Cart from "../model/cart.model.js";
 
 
 
 export const bookOrder = async (req, res) => {
     try {
-        const userId = req.user.userId;
-
-        if (!userId) {
-            return res.status(400).json({
-                success: false,
-                message: "userId is required for testing"
-            });
-        }
-        const {
-            items,
-            deliveryAddress,
-            paymentMethod
-        } = req.body;
-
-        // Validate items
-        if (!Array.isArray(items) || items.length === 0) {
-            return res.status(400).json({
-                success: false,
-                message: "Please add medicines to your order"
-            });
-        }
+        const userId = req.user._id;
+        const { addressId, paymentMethod } = req.body;
 
         // Validate payment method
         if (!["cod", "upi"].includes(paymentMethod)) {
@@ -38,33 +20,14 @@ export const bookOrder = async (req, res) => {
             });
         }
 
-        // Validate delivery address
-        const requiredFields = [
-            "fullName",
-            "phone",
-            "addressLine",
-            "city",
-            "state",
-            "pincode"
-        ];
-
-        if (!deliveryAddress) {
+        if (!mongoose.Types.ObjectId.isValid(addressId)) {
             return res.status(400).json({
                 success: false,
-                message: "Delivery address is required"
+                message: "Select a saved delivery address"
             });
         }
 
-        for (const field of requiredFields) {
-            if (!deliveryAddress[field]) {
-                return res.status(400).json({
-                    success: false,
-                    message: `${field} is required`
-                });
-            }
-        }
-
-        // Verify user
+        // Resolve the address from the authenticated user's saved addresses.
         const user = await User.findById(userId);
 
         if (!user) {
@@ -74,12 +37,30 @@ export const bookOrder = async (req, res) => {
             });
         }
 
-        let orderItems = [];
-        let totalAmount = 0;
+        const deliveryAddress = user.addresses.id(addressId);
+        if (!deliveryAddress) {
+            return res.status(404).json({
+                success: false,
+                message: "Saved delivery address not found"
+            });
+        }
+
+        // Build order lines from the authenticated user's persisted cart.
+        const cart = await Cart.findOne({ user: userId });
+        if (!cart || cart.items.length === 0) {
+            return res.status(400).json({
+                success: false,
+                message: "Please add medicines to your cart"
+            });
+        }
+
+        const orderItems = [];
+        let subtotalAmount = 0;
 
         // Validate and fetch medicines
-        for (const item of items) {
-            const { productId, quantity } = item;
+        for (const item of cart.items) {
+            const productId = item.product?._id ?? item.product;
+            const quantity = Number(item.quantity);
 
             if (
                 !mongoose.Types.ObjectId.isValid(productId) ||
@@ -102,7 +83,7 @@ export const bookOrder = async (req, res) => {
             }
 
             // Actual medicine dataset price field
-            const price = Number(medicine["price(₹)"]);
+            const price = Number(medicine.price ?? medicine["price(₹)"]);
 
             if (!Number.isFinite(price) || price < 0) {
                 return res.status(400).json({
@@ -117,11 +98,14 @@ export const bookOrder = async (req, res) => {
                 itemName: medicine.name,
                 quantity,
                 price,
-                imageUrl: medicine.imageUrl || ""
+                imageUrl: medicine.imageUrl || medicine.image || ""
             });
 
-            totalAmount += price * quantity;
+            subtotalAmount += price * quantity;
         }
+
+        const deliveryFee = subtotalAmount >= 499 ? 0 : 40;
+        const totalAmount = subtotalAmount + deliveryFee;
 
         // Create order
         const order = await Order.create({
@@ -140,15 +124,27 @@ export const bookOrder = async (req, res) => {
                 addressType: deliveryAddress.addressType || "Home"
             },
 
+            subtotalAmount: Number(subtotalAmount.toFixed(2)),
+            deliveryFee,
             paymentMethod,
             paymentStatus: "pending",
             totalAmount: Number(totalAmount.toFixed(2))
         });
 
+        let cartCleared = true;
+        try {
+            await Cart.findOneAndDelete({ user: userId });
+        } catch (error) {
+            cartCleared = false;
+            console.error("Order created but cart could not be cleared:", error);
+        }
+        
+
         return res.status(201).json({
             success: true,
             message: "Order placed successfully",
-            order
+            order,
+            cartCleared
         });
 
     } catch (error) {
@@ -169,7 +165,7 @@ export const bookOrder = async (req, res) => {
 
 export const getMyOrders = async (req, res) => {
     try {
-        const userId = req.user.userId;
+        const userId = req.user._id;
 
         const orders = await Order.find({ userId })
             .sort({ createdAt: -1 });
@@ -197,7 +193,7 @@ export const getMyOrders = async (req, res) => {
 
 export const getOrderById = async (req, res) => {
     try {
-        const userId = req.user.userId;
+        const userId = req.user._id;
         const { orderId } = req.params;
 
         if (!mongoose.Types.ObjectId.isValid(orderId)) {
@@ -241,7 +237,7 @@ export const getOrderById = async (req, res) => {
 
 export const cancelOrder = async (req, res) => {
     try {
-        const userId = req.user.userId;
+        const userId = req.user._id;
         const { orderId } = req.params;
 
         if (!mongoose.Types.ObjectId.isValid(orderId)) {
