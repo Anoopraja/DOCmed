@@ -18,7 +18,6 @@ const Navbar = () => {
   const [user, setUser] = useState(null);
   const [cartCount, setCartCount] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
-
   const closeMenu = () => setMenuOpen(false);
 
   // GET CURRENT USER
@@ -219,7 +218,11 @@ const Navbar = () => {
               onClick={closeMenu}
               className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-docmed-primary/30 text-docmed-primary transition hover:bg-docmed-primary/10"
             >
-              <User size={20} />
+              <img
+                src={user.profileImage || "/default-profile.png"}
+                alt="Profile"
+                className="h-8 w-8 rounded-full object-cover"
+              />
             </Link>
           )}
 
