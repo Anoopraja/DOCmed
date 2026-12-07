@@ -178,7 +178,12 @@ const shopownerLogout = (req, res) => {
 
 const getShopownerOrders = async (req, res) => {
     try {
-        const orders = await Order.find()
+        const orders = await Order.find({
+            $or: [
+                { orderStatus: "pending" },
+                { shopownerId: req.user._id }
+            ]
+        })
             .populate("userId", "username gmail phone")
             .sort({ createdAt: -1 });
 
@@ -200,7 +205,6 @@ const updateShopownerOrderStatus = async (req, res) => {
     try {
         const { orderId } = req.params;
         const requestedStatus = req.body.status;
-        const orderStatus = requestedStatus === "rejected" ? "cancelled" : requestedStatus;
 
         if (!mongoose.Types.ObjectId.isValid(orderId)) {
             return res.status(400).json({
@@ -209,30 +213,38 @@ const updateShopownerOrderStatus = async (req, res) => {
             });
         }
 
-        if (!["accepted", "cancelled"].includes(orderStatus)) {
+        if (!["accepted", "rejected"].includes(requestedStatus)) {
             return res.status(400).json({
                 success: false,
                 message: "Shop owners can accept or reject pending orders"
             });
         }
 
-        const order = await Order.findById(orderId);
-        if (!order) {
-            return res.status(404).json({
-                success: false,
-                message: "Order not found"
-            });
-        }
+        const order = await Order.findOneAndUpdate(
+            {
+                _id: orderId,
+                orderStatus: "pending",
+                $or: [
+                    { shopownerId: { $exists: false } },
+                    { shopownerId: null },
+                    { shopownerId: req.user._id }
+                ]
+            },
+            {
+                $set: {
+                    orderStatus: requestedStatus,
+                    shopownerId: req.user._id
+                }
+            },
+            { new: true }
+        );
 
-        if (order.orderStatus !== "pending") {
+        if (!order) {
             return res.status(409).json({
                 success: false,
-                message: "Only pending orders can be updated"
+                message: "Order is no longer pending or belongs to another shopowner"
             });
         }
-
-        order.orderStatus = orderStatus;
-        await order.save();
 
         return res.status(200).json({
             success: true,

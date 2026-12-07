@@ -43,7 +43,6 @@ const ShopownerProfile = () => {
   const [loading, setLoading] = useState(true);
   const [updatingId, setUpdatingId] = useState(null);
   const [error, setError] = useState("");
-
   const [activeTab, setActiveTab] = useState("pending");
   const [search, setSearch] = useState("");
   const [selectedOrder, setSelectedOrder] = useState(null);
@@ -87,7 +86,7 @@ const ShopownerProfile = () => {
       await api.patch(`/shopowner/orders/${orderId}/status`, {
         status,
       });
-      const savedStatus = status === "rejected" ? "cancelled" : status;
+      const savedStatus = status;
 
       // Update local state after successful API response
       setOrders((previousOrders) =>
@@ -118,7 +117,7 @@ const ShopownerProfile = () => {
 
   const acceptedCount = orders.filter((order) => getOrderStatus(order) === "accepted").length;
 
-  const cancelledCount = orders.filter((order) => getOrderStatus(order) === "cancelled").length;
+  const rejectedCount = orders.filter((order) => getOrderStatus(order) === "rejected").length;
 
   const deliveredCount = orders.filter((order) => getOrderStatus(order) === "delivered").length;
 
@@ -165,8 +164,8 @@ const ShopownerProfile = () => {
       bg: "bg-docmed-primary/10",
     },
     {
-      title: "Cancelled Orders",
-      value: cancelledCount,
+      title: "Rejected Orders",
+      value: rejectedCount,
       icon: XCircle,
       color: "text-red-400",
       bg: "bg-red-400/10",
@@ -184,7 +183,7 @@ const ShopownerProfile = () => {
     { label: "All Orders", value: "all" },
     { label: "Pending", value: "pending" },
     { label: "Accepted", value: "accepted" },
-    { label: "Cancelled", value: "cancelled" },
+    { label: "Rejected", value: "rejected" },
     { label: "Delivered", value: "delivered" },
   ];
 
@@ -192,6 +191,7 @@ const ShopownerProfile = () => {
     switch (status) {
       case "accepted":
         return "bg-docmed-primary/10 text-docmed-primary border-docmed-primary/20";
+      case "rejected":
       case "cancelled":
         return "bg-red-500/10 text-red-400 border-red-500/20";
       case "delivered":

@@ -268,6 +268,7 @@ export const cancelOrder = async (req, res) => {
     try {
         const userId = req.user._id;
         const { orderId } = req.params;
+        const { shopownerId } = req.body;
 
         if (!mongoose.Types.ObjectId.isValid(orderId)) {
             return res.status(400).json({
@@ -276,6 +277,17 @@ export const cancelOrder = async (req, res) => {
             });
         }
 
+        const shopowner = await User.findOne({
+            userId,
+            role:"shopowner"
+        })
+        if(!shopowner){
+            console.error("User is not a shop owner:", userId);
+            return res.status(403).json({
+                success: false,
+                message: "Only shopowners can cancel orders"
+            });
+        }
         const order = await Order.findOne({
             _id: orderId,
             userId
@@ -351,7 +363,7 @@ export const updateOrderStatus = async (req, res) => {
     try {
         const { orderId } = req.params;
         const { orderStatus } = req.body;
-
+        const { userId } = req.body;
         const allowedStatuses = [
             "pending",
             "accepted",
@@ -368,6 +380,13 @@ export const updateOrderStatus = async (req, res) => {
             });
         }
 
+        const shopowner = await User.findById({
+            userId,
+            role:"shopowner"
+        })
+        if(!shopowner){
+            console.error("only shopowner can accept order")
+        }
         if (!allowedStatuses.includes(orderStatus)) {
             return res.status(400).json({
                 success: false,

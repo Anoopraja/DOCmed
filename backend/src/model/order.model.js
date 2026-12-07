@@ -10,6 +10,7 @@ const orderSchema = new mongoose.Schema(
         "processing",
         "shipped",
         "delivered",
+        "rejected",
         "cancelled"
       ],
       default: "pending"
@@ -118,6 +119,11 @@ const orderSchema = new mongoose.Schema(
       min: 0
     },
 
+    // Shop owner who received the order
+    shopownerId:{
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+    },
     // User who placed the order
     userId: {
       type: mongoose.Schema.Types.ObjectId,
