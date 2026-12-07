@@ -215,14 +215,15 @@ const Navbar = () => {
             <Link
               to={profileRoute}
               aria-label="My Profile"
-              onClick={closeMenu}
+              onClick={closeMenu} 
               className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-docmed-primary/30 text-docmed-primary transition hover:bg-docmed-primary/10"
             >
-              <img
+              {/* <img
                 src={user.profileImage || "/default-profile.png"}
                 alt="Profile"
                 className="h-8 w-8 rounded-full object-cover"
-              />
+              /> */}
+              <User className="h-5 w-5" />
             </Link>
           )}
 
