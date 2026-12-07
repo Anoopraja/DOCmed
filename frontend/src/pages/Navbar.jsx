@@ -7,7 +7,7 @@ import { useState, useEffect } from "react";
 const navItems = [
   { label: "Home", to: "/" },
   { label: "Medicines", to: "/medicines" },
-  { label: "Doctors", to: "/doctors" },
+  // { label: "Doctors", to: "/doctors" },
   { label: "Emergency", to: "/emergency" },
 ];
 
