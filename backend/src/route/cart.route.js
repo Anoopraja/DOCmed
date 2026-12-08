@@ -1,6 +1,11 @@
 import express from "express";
-import authMiddleware from "../middleware/auth.middleware.js";
-// import { userMiddleware } from "../middleware/user.middleware.js";
+import 
+	authMiddleware,{
+	adminMiddleware,
+	shopownerMiddleware,
+	userMiddleware,
+	adminUserMiddleware
+} from "../middleware/auth.middleware.js";
 import {
 	addToCart,
 	clearCart,
@@ -11,12 +16,12 @@ import {
 
 const route = express.Router();
 
-route.post("/add", authMiddleware, addToCart);
-route.get("/",authMiddleware, getCartItems);
-route.delete("/remove/:itemId",authMiddleware, removeFromCart);
-route.patch("/:itemId",authMiddleware, updateCartItem);
-route.delete("/:itemId",authMiddleware, removeFromCart);
-route.delete("/",authMiddleware, clearCart);
+route.post("/add", authMiddleware,userMiddleware, addToCart);
+route.get("/", authMiddleware,userMiddleware, getCartItems);
+route.delete("/remove/:itemId", authMiddleware,userMiddleware, removeFromCart);
+route.patch("/:itemId", authMiddleware,userMiddleware, updateCartItem);
+route.delete("/:itemId", authMiddleware,userMiddleware ,removeFromCart);
+route.delete("/", authMiddleware,userMiddleware, clearCart);
 
 
 export default route;

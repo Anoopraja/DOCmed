@@ -8,14 +8,19 @@ import {
     updateOrderStatus
 } from "../controller/order.controller.js";
 // import { userMiddleware } from "../middleware/user.middleware.js";
-import authMiddleware, { requireRole } from "../middleware/auth.middleware.js";
+import authMiddleware, {
+  adminMiddleware,
+  shopownerMiddleware,
+  userMiddleware,
+  adminUserMiddleware
+} from "../middleware/auth.middleware.js";
 
 const route = express.Router();
 
-route.post("/book", authMiddleware, bookOrder);
-route.get("/myorders", authMiddleware, getMyOrders);
-route.get("/:orderId", authMiddleware, getOrderById);
-route.put("/cancel/:orderId", authMiddleware, cancelOrder);
-route.get("/all", authMiddleware, requireRole("admin"), getAllOrders);
+route.post("/book", authMiddleware,userMiddleware, bookOrder);
+route.get("/myorders", authMiddleware,shopownerMiddleware, getMyOrders);
+route.get("/:orderId", authMiddleware,shopownerMiddleware, getOrderById);
+route.put("/cancel/:orderId", authMiddleware,shopownerMiddleware, cancelOrder);
+route.get("/all", authMiddleware,adminMiddleware, getAllOrders);
 // route.put("/status/:orderId", authMiddleware, updateOrderStatus);
 export default route;
