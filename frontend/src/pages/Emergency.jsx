@@ -481,11 +481,11 @@ Location: ${location || "Not available"}
 
           <Ambulance className="mx-auto text-docmed-primary" size={48} />
 
-          <h2 className="mt-5 text-2xl font-bold sm:text-3xl">
+          <h2 className="mt-5 text-2xl text-amber-700 font-bold sm:text-3xl">
             Every Second Matters.
           </h2>
 
-          <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-docmed-muted">
+          <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-red-700  sm:text-base">
             If someone needs urgent medical attention, contact emergency
             services now.
           </p>
