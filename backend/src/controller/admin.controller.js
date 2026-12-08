@@ -48,7 +48,7 @@ const adminRegister = async (req, res) => {
 
 const adminLogin = async (req, res) => {
     try {
-        const gmail = req.body.gmail?.trim().toLowerCase();
+        const gmail = req.body.gmail?.trim().toLowerCase(); 
         const { password } = req.body;
 
         if (!gmail || !password) {
@@ -135,7 +135,6 @@ const adminLogin = async (req, res) => {
     }
 };
 const getCurrentAdmin = async (req, res) => {
-
     try {
         const admin = req.user;
 
@@ -146,84 +145,73 @@ const getCurrentAdmin = async (req, res) => {
             });
         }
 
-        if (admin.role !== "admin") {
-            return res.status(403).json({
-                success: false,
-                message: "Admin access required"
-            });
-        }
-
         return res.status(200).json({
             success: true,
             admin: {
                 id: admin._id,
                 username: admin.username,
                 email: admin.gmail,
-                college: admin.college,
-                branch: admin.branch,
-                year: admin.year,
-                bio: admin.bio,
                 profileImage: admin.profileImage,
                 role: admin.role
             }
         });
 
     } catch (error) {
-        return res.status(401).json({
+        return res.status(500).json({
             success: false,
-            message: "Invalid admin session"
+            message: error.message
         });
     }
-}
+};
 const adminLogout = async (req, res) => {
-  try {
-    const isHttps =
-      req.secure ||
-      req.headers["x-forwarded-proto"] === "https";
+    try {
+        const isHttps =
+            req.secure ||
+            req.headers["x-forwarded-proto"] === "https";
 
-    res.clearCookie("token", {
-      httpOnly: true,
-      secure: isHttps,
-      sameSite: isHttps ? "none" : "lax",
-      path: "/",
-    });
+        res.clearCookie("token", {
+            httpOnly: true,
+            secure: isHttps,
+            sameSite: isHttps ? "none" : "lax",
+            path: "/",
+        });
 
-    return res.status(200).json({
-      success: true,
-      message: "Logout successful",
-    });
+        return res.status(200).json({
+            success: true,
+            message: "Logout successful",
+        });
 
-  } catch (error) {
-    console.error("LOGOUT ERROR:", error);
+    } catch (error) {
+        console.error("LOGOUT ERROR:", error);
 
-    return res.status(500).json({
-      success: false,
-      message: error.message,
-    });
-  }
+        return res.status(500).json({
+            success: false,
+            message: error.message,
+        });
+    }
 };
 
 const getAllUser = async (req, res) => {
-  try {
-    const users = await User.find()
-      .select("-password")
-      .sort({ createdAt: -1 });
+    try {
+        const users = await User.find()
+            .select("-password")
+            .sort({ createdAt: -1 });
 
-    return res.status(200).json({
-      success: true,
-      message: "Users fetched successfully",
-      count: users.length,
-      data: users,
-    });
+        return res.status(200).json({
+            success: true,
+            message: "Users fetched successfully",
+            count: users.length,
+            data: users,
+        });
 
-  } catch (error) {
-    console.error("GET USERS ERROR:", error);
+    } catch (error) {
+        console.error("GET USERS ERROR:", error);
 
-    return res.status(500).json({
-      success: false,
-      message: error.message,
-    });
-  }
+        return res.status(500).json({
+            success: false,
+            message: error.message,
+        });
+    }
 };
 
 

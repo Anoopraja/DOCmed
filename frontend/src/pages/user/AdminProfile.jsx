@@ -1,14 +1,12 @@
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
-  LayoutDashboard,
   Users,
   Store,
   ShoppingBag,
   Package,
   IndianRupee,
-  UserRound,
   ShieldCheck,
   LogOut,
   RefreshCw,
@@ -41,76 +39,61 @@ const AdminProfile = () => {
     revenue: 0,
   });
 
-  const [users, setUsers] = useState([0]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // Fetch admin profile and dashboard statistics
-  // const fetchDashboard = async () => {
-  //   try {
-  //     setLoading(true);
-  //     setError("");
+  const fetchDashboard = useCallback(async () => {
+    try {
+      const [profileResponse, usersResponse, ordersResponse, productsResponse] =
+        await Promise.all([
+          api.get("/admin/me"),
+          api.get("/admin/alluser"),
+          api.get("/order/all"),
+          api.get("/product/allproducts"),
+        ]);
 
-  //     const profileResponse = await api.get("/admin/me");
+      setError("");
 
-  //     setAdmin(profileResponse.data.admin);
+      const allUsers = Array.isArray(usersResponse.data.data)
+        ? usersResponse.data.data
+        : [];
+      const orders = Array.isArray(ordersResponse.data.orders)
+        ? ordersResponse.data.orders
+        : [];
 
-  //     // These endpoints must be implemented in your backend.
-  //     const [
-  //       buyersResponse,
-  //       shopsResponse,
-  //       ordersResponse,
-  //       medicinesResponse,
-  //     ] = await Promise.all([
-  //       api.get("/admin/alluser"),
-  //       // api.get("/admin/shopowners/count"),
-  //       api.get("order/all"),
-  //       // api.get("/admin/medicines/count"),
-  //     ]);
+      setAdmin(profileResponse.data.admin);
+      setStats({
+        buyers: allUsers.filter((user) => user.role === "user").length,
+        shopowners: allUsers.filter((user) => user.role === "shopowner").length,
+        orders: ordersResponse.data.count ?? orders.length,
+        medicines: productsResponse.data.totalProducts ?? productsResponse.data.count ?? 0,
+        pending: orders.filter((order) => order.orderStatus === "pending").length,
+        accepted: orders.filter((order) => order.orderStatus === "accepted").length,
+        rejected: orders.filter((order) => order.orderStatus === "rejected").length,
+        revenue: orders.reduce(
+          (total, order) => total + (Number(order.totalAmount) || 0),
+          0
+        ),
+      });
+    } catch (err) {
+      setError(err.response?.data?.message || "Unable to load admin dashboard.");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
 
-  //     setStats({
-  //       buyers: buyersResponse.data.count || 0,
-  //       shopowners: shopsResponse.data.count || 0,
-  //       orders: ordersResponse.data.count || 0,
-  //       medicines: medicinesResponse.data.count || 0,
-  //       pending: ordersResponse.data.pending || 0,
-  //       accepted: ordersResponse.data.accepted || 0,
-  //       rejected: ordersResponse.data.rejected || 0,
-  //       revenue: ordersResponse.data.revenue || 0,
-  //     });
-  //   } catch (err) {
-  //     setError(
-  //       err.response?.data?.message ||
-  //       "Unable to load admin dashboard."
-  //     );
-  //   } finally {
-  //     setLoading(false);
-  //   }
-  // };
+  useEffect(() => {
+    queueMicrotask(() => {
+      fetchDashboard();
+    });
+  }, [fetchDashboard]);
 
-  // useEffect(() => {
-  //   fetchDashboard();
-  // }, []);
-
-
-  // const fetchAllUser = async () => {
-  //   try {
-  //     const response = await api.get("admin/alluser")
-  //     setUsers()
-  //     return response.data.users;
-  //   } catch (error) {
-  //     console.error("Error fetching users:", error);
-  //   }
-  // }
-  // useEffect(() => {
-  //   fetchAllUser()
-  // }, [])
   // Admin logout
   const handleLogout = async () => {
     try {
       await api.post("/admin/logout");
       setAdmin(null);
-      navigate("/login");
+      navigate("/adminlogin");
     } catch (err) {
       setError(
         err.response?.data?.message || "Unable to logout."
@@ -121,7 +104,7 @@ const AdminProfile = () => {
   const quickStats = [
     {
       title: "Total Buyers",
-      value: users,
+      value: stats.buyers,
       icon: Users,
       color: "text-blue-400",
       bg: "bg-blue-400/10",
@@ -233,7 +216,7 @@ const AdminProfile = () => {
           </p>
 
           <Link
-            to="/admin/login"
+            to="/adminlogin"
             className="mt-6 inline-flex rounded-md bg-docmed-primary px-6 py-3 font-bold text-white hover:bg-docmed-primary-hover"
           >
             Admin Login

@@ -35,13 +35,8 @@ const AdminLogin = () => {
         throw new Error(data.message || "Login failed");
       }
 
-      // Verify admin role
-    //   if (data.user?.role !== "admin") {
-    //     throw new Error("Access denied. Admin only.");
-    //   }
-
-      // If your backend returns a token and does not use cookies,
-      // store it according to your existing authentication setup.
+      localStorage.removeItem("token");
+      sessionStorage.removeItem("token");
 
       navigate("/adminprofile", { replace: true });
 
