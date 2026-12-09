@@ -10,8 +10,8 @@ import authMiddleware, {
 
  const route = express.Router();
 
-route.get("/allproducts",authMiddleware, getAllProduct);
-route.post("/addproduct",adminMiddleware, authMiddleware, addProduct)
+route.get("/allproducts", getAllProduct);
+route.post("/addproduct", authMiddleware, adminMiddleware, addProduct)
 route.get("/search", searchProduct);
 
 export default route; 

@@ -44,29 +44,46 @@ const AdminProfile = () => {
 
   const fetchDashboard = useCallback(async () => {
     try {
-      const [profileResponse, usersResponse, ordersResponse, productsResponse] =
-        await Promise.all([
+      const [profileResult, usersResult, ordersResult, productsResult] =
+        await Promise.allSettled([
           api.get("/admin/me"),
           api.get("/admin/alluser"),
           api.get("/order/all"),
           api.get("/product/allproducts"),
         ]);
 
-      setError("");
+      if (profileResult.status !== "fulfilled") {
+        throw profileResult.reason;
+      }
 
-      const allUsers = Array.isArray(usersResponse.data.data)
-        ? usersResponse.data.data
+      setAdmin(profileResult.value.data.admin);
+
+      const allUsers = usersResult.status === "fulfilled" && Array.isArray(usersResult.value.data.data)
+        ? usersResult.value.data.data
         : [];
-      const orders = Array.isArray(ordersResponse.data.orders)
-        ? ordersResponse.data.orders
+      const orders = ordersResult.status === "fulfilled" && Array.isArray(ordersResult.value.data.orders)
+        ? ordersResult.value.data.orders
         : [];
 
-      setAdmin(profileResponse.data.admin);
+      const failedRequest = [usersResult, ordersResult, productsResult].find(
+        (result) => result.status === "rejected"
+      );
+
+      setError(
+        failedRequest
+          ? failedRequest.reason?.response?.data?.message || "Some dashboard data could not be loaded."
+          : ""
+      );
+
       setStats({
         buyers: allUsers.filter((user) => user.role === "user").length,
         shopowners: allUsers.filter((user) => user.role === "shopowner").length,
-        orders: ordersResponse.data.count ?? orders.length,
-        medicines: productsResponse.data.totalProducts ?? productsResponse.data.count ?? 0,
+        orders: ordersResult.status === "fulfilled"
+          ? (ordersResult.value.data.count ?? orders.length)
+          : 0,
+        medicines: productsResult.status === "fulfilled"
+          ? (productsResult.value.data.totalProducts ?? productsResult.value.data.count ?? 0)
+          : 0,
         pending: orders.filter((order) => order.orderStatus === "pending").length,
         accepted: orders.filter((order) => order.orderStatus === "accepted").length,
         rejected: orders.filter((order) => order.orderStatus === "rejected").length,

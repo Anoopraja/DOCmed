@@ -5,8 +5,8 @@ const route = express.Router();
 
 route.post("/register", adminRegister);
 route.post("/login", adminLogin);
-route.get("/me", authMiddleware,adminMiddleware, getCurrentAdmin);
+route.get("/me", authMiddleware, adminMiddleware, getCurrentAdmin);
 route.post("/logout", authMiddleware, adminMiddleware, adminLogout);
-route.get("/alluser",authMiddleware,adminMiddleware, getAllUser);
+route.get("/alluser", authMiddleware, adminMiddleware, getAllUser);
 
 export default route;
