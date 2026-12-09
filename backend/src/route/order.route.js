@@ -18,7 +18,7 @@ import authMiddleware, {
 const route = express.Router();
 
 route.post("/book", authMiddleware,userMiddleware, bookOrder);
-route.get("/myorders", authMiddleware,shopownerMiddleware, getMyOrders);
+route.get("/myorders", authMiddleware,adminMiddleware,shopownerMiddleware, getMyOrders);
 route.get("/:orderId", authMiddleware,shopownerMiddleware, getOrderById);
 route.put("/cancel/:orderId", authMiddleware,shopownerMiddleware, cancelOrder);
 route.get("/all", authMiddleware,adminMiddleware, getAllOrders);

@@ -90,10 +90,18 @@ const AdminProfile = () => {
             productsResult.value.data?.count ??
             0)
           : 0,
-        pending: orders.filter((order) => order.orderStatus === "pending").length,
-        accepted: orders.filter((order) => order.orderStatus === "accepted").length,
+        pending: orders.filter((order) =>
+          String(order.orderStatus).toLowerCase() === "pending"
+        ).length,
+        accepted: orders.filter((order) =>
+          ["accepted", "processing", "shipped", "delivered"].includes(
+            String(order.orderStatus).toLowerCase()
+          )
+        ).length,
         rejected: orders.filter((order) =>
-          ["rejected", "cancelled"].includes(order.orderStatus)
+          ["rejected", "cancelled"].includes(
+            String(order.orderStatus).toLowerCase()
+          )
         ).length,
         revenue: orders.reduce(
           (total, order) => total + (Number(order.totalAmount) || 0),
