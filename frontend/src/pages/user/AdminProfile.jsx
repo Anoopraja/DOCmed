@@ -44,34 +44,38 @@ const AdminProfile = () => {
 
   const fetchDashboard = useCallback(async () => {
     try {
-      const [profileResult, usersResult, ordersResult, productsResult] =
-        await Promise.allSettled([
-          api.get("/admin/me"),
-          api.get("/admin/alluser"),
-          api.get("/order/all"),
-          api.get("/product/allproducts"),
-        ]);
+      const profileResponse = await api.get("/admin/me");
+      const profile = profileResponse.data?.admin;
 
-      if (profileResult.status !== "fulfilled") {
-        throw profileResult.reason;
+      if (!profile) {
+        throw new Error("Admin profile was not returned by the server.");
       }
 
-      setAdmin(profileResult.value.data.admin);
+      setAdmin(profile);
 
-      const allUsers = usersResult.status === "fulfilled" && Array.isArray(usersResult.value.data.data)
+      const [usersResult, ordersResult, productsResult] = await Promise.allSettled([
+        api.get("/admin/alluser"),
+        api.get("/order/all"),
+        api.get("/product/allproducts"),
+      ]);
+
+      const allUsers = usersResult.status === "fulfilled" &&
+        Array.isArray(usersResult.value.data?.data)
         ? usersResult.value.data.data
         : [];
-      const orders = ordersResult.status === "fulfilled" && Array.isArray(ordersResult.value.data.orders)
+      const orders = ordersResult.status === "fulfilled" &&
+        Array.isArray(ordersResult.value.data?.orders)
         ? ordersResult.value.data.orders
         : [];
 
-      const failedRequest = [usersResult, ordersResult, productsResult].find(
+      const failedResult = [usersResult, ordersResult, productsResult].find(
         (result) => result.status === "rejected"
       );
 
       setError(
-        failedRequest
-          ? failedRequest.reason?.response?.data?.message || "Some dashboard data could not be loaded."
+        failedResult
+          ? failedResult.reason?.response?.data?.message ||
+          "Some dashboard data could not be loaded."
           : ""
       );
 
@@ -79,21 +83,26 @@ const AdminProfile = () => {
         buyers: allUsers.filter((user) => user.role === "user").length,
         shopowners: allUsers.filter((user) => user.role === "shopowner").length,
         orders: ordersResult.status === "fulfilled"
-          ? (ordersResult.value.data.count ?? orders.length)
+          ? (ordersResult.value.data?.count ?? orders.length)
           : 0,
         medicines: productsResult.status === "fulfilled"
-          ? (productsResult.value.data.totalProducts ?? productsResult.value.data.count ?? 0)
+          ? (productsResult.value.data?.totalProducts ??
+            productsResult.value.data?.count ??
+            0)
           : 0,
         pending: orders.filter((order) => order.orderStatus === "pending").length,
         accepted: orders.filter((order) => order.orderStatus === "accepted").length,
-        rejected: orders.filter((order) => order.orderStatus === "rejected").length,
+        rejected: orders.filter((order) =>
+          ["rejected", "cancelled"].includes(order.orderStatus)
+        ).length,
         revenue: orders.reduce(
           (total, order) => total + (Number(order.totalAmount) || 0),
           0
         ),
       });
     } catch (err) {
-      setError(err.response?.data?.message || "Unable to load admin dashboard.");
+      setAdmin(null);
+      setError(err.response?.data?.message || err.message || "Unable to load admin dashboard.");
     } finally {
       setLoading(false);
     }
