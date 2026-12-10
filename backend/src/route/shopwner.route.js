@@ -19,7 +19,7 @@ const route = express.Router();
 route.post("/register", shopownerRegister);
 route.post("/login", shopownerLogin);
 route.post("/logout",shopownerLogout);
-route.get("/me", authMiddleware,shopownerMiddleware ,adminMiddleware, getCurrentUser);
+route.get("/me", authMiddleware,shopownerMiddleware , getCurrentUser);
 route.get("/orders", authMiddleware,shopownerMiddleware, getShopownerOrders);
 route.patch("/orders/:orderId/status", authMiddleware,shopownerMiddleware, updateShopownerOrderStatus);
 

@@ -14,7 +14,7 @@ const route = express.Router();
 route.post("/register", registerUser);
 route.post("/login", userLogin);
 route.post("/logout", userLogout);
-route.get("/me", authMiddleware, adminMiddleware, userMiddleware, getCurrentUser);
+route.get("/me", authMiddleware, userMiddleware, getCurrentUser);
 route.patch("/updateprofile/:id", authMiddleware, userMiddleware, updateProfile);
 route.get("/myorders", authMiddleware, userMiddleware, getMyOrders);
 
