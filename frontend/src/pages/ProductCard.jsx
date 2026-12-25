@@ -5,6 +5,7 @@ import api from "../../api/api.js";
 
 export default function ProductCard({ product }) {
   const [loading, setLoading] = useState(false);
+  const [action, setAction] = useState("");
   const [message, setMessage] = useState("");
   const navigate = useNavigate();
   const location = useLocation();
@@ -13,7 +14,7 @@ export default function ProductCard({ product }) {
 );
 
   if (!product) return null;
-  const addToCart = async (productId) => {
+  const addToCart = async (productId, redirectToCart = false) => {
   try {
     const token = localStorage.getItem("token") || sessionStorage.getItem("token");
 
@@ -23,6 +24,7 @@ export default function ProductCard({ product }) {
     }
 
     setLoading(true);
+    setAction(redirectToCart ? "buy" : "add");
     setMessage("");
 
     const { data } = await api.post("/cart/add", {
@@ -31,6 +33,10 @@ export default function ProductCard({ product }) {
     });
 
     if (data.success) {
+      if (redirectToCart) {
+        navigate("/cart");
+        return;
+      }
       setMessage("Product added to cart successfully!");
     } else {
       setMessage(data.message || "Unable to add product.");
@@ -56,6 +62,7 @@ export default function ProductCard({ product }) {
 
   } finally {
     setLoading(false);
+    setAction("");
   }
 };
 
@@ -93,14 +100,16 @@ export default function ProductCard({ product }) {
         disabled={loading}
         className="mt-4 w-full rounded-md bg-docmed-primary py-2.5 text-sm font-semibold text-[white] transition hover:bg-docmed-primary-hover disabled:cursor-not-allowed disabled:opacity-50"
       >
-        {loading ? "Adding..." : "Add to Cart"}
+        {loading && action === "add" ? "Adding..." : "Add to Cart"}
       </button>
 
       {/* Buy Now */}
       <button
-        className="mt-2 w-full rounded-md border border-docmed-line py-2.5 text-sm font-semibold text-docmed-success transition hover:bg-docmed-primary-hover/10"
+        onClick={() => addToCart(product._id, true)}
+        disabled={loading}
+        className="mt-2 w-full rounded-md border border-docmed-line py-2.5 text-sm font-semibold text-docmed-success transition hover:bg-docmed-primary-hover/10 disabled:cursor-not-allowed disabled:opacity-50"
       >
-        Buy Now
+        {loading && action === "buy" ? "Adding..." : "Buy Now"}
       </button>
 
     </div>

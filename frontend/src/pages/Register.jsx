@@ -55,7 +55,7 @@ export default function Register() {
         role: formData.role
       });
 
-      navigate("/login");
+      navigate("/login", { replace: true });
     } catch (err) {
       setError(
         err.response?.data?.message || "Registration failed. Please try again."
