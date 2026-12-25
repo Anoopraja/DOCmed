@@ -40,6 +40,7 @@ export default function Cart() {
   const [actionLoading, setActionLoading] = useState(null);
   const [savedAddresses, setSavedAddresses] = useState([]);
   const [selectedAddressId, setSelectedAddressId] = useState("");
+  const [addressError, setAddressError] = useState("");
   const [ordering, setOrdering] = useState(false);
   const [placedOrder, setPlacedOrder] = useState(null);
 
@@ -89,6 +90,7 @@ export default function Cart() {
             : [];
           setSavedAddresses(addresses);
           setSelectedAddressId(addresses[0]?._id || "");
+          setAddressError("");
         }
       })
       .catch((profileError) => {
@@ -119,11 +121,13 @@ export default function Cart() {
   const placeOrder = async (event) => {
     event.preventDefault();
     if (!selectedAddressId) {
-      setError("Add and select a saved delivery address before placing your order.");
+      setAddressError("Please add and select a delivery address before placing your order.");
+      setError("");
       return;
     }
 
     setOrdering(true);
+    setAddressError("");
     setError("");
 
     try {
@@ -131,6 +135,7 @@ export default function Cart() {
         addressId: selectedAddressId,
         paymentMethod,
       });
+     
 
       setPlacedOrder(data.order);
       setCart([]);
@@ -581,7 +586,10 @@ export default function Cart() {
                   <>
                     <select
                       value={selectedAddressId}
-                      onChange={(event) => setSelectedAddressId(event.target.value)}
+                      onChange={(event) => {
+                        setSelectedAddressId(event.target.value);
+                        setAddressError("");
+                      }}
                       className="w-full rounded-md border border-docmed-line bg-docmed-surface-low px-3 py-3 text-sm outline-none focus:border-docmed-success"
                     >
                       {savedAddresses.map((address) => (
@@ -607,6 +615,11 @@ export default function Cart() {
                       Add an address to your profile <ArrowRight size={15} />
                     </Link>
                   </div>
+                )}
+                {addressError && (
+                  <p role="alert" className="mt-3 rounded-md border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-400">
+                    {addressError}
+                  </p>
                 )}
               </div>
 
