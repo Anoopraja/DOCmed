@@ -7,12 +7,6 @@ const QUOTE_BY = "Virgil";
 
 const SERVICES = [
   {
-    title: "Order medicines",
-    note: "Delivery in 2 hrs",
-    icon: "pill",
-    to: "/medicines",
-  },
-  {
     title: "Book a doctor",
     note: "Video or clinic",
     icon: "doctor",
@@ -63,7 +57,7 @@ const DOCTORS = [
 ];
 
 const STATS = [
-  { value: "2 hrs", label: "Medicine delivery" },
+  { value: "2 hrs", label: "Fast delivery" },
   { value: "8,000+", label: "Verified doctors" },
   { value: "100%", label: "Genuine products" },
 ];
@@ -447,8 +441,8 @@ export default function Home() {
           </blockquote>
 
           <p className="mt-8 max-w-[44ch] text-base leading-relaxed text-docmed-muted sm:text-lg">
-            Medicines, doctors and lab tests from verified
-            pharmacies and clinics near you.
+            Healthcare products, doctors and lab tests from verified
+            providers near you.
           </p>
         </div>
 
@@ -462,14 +456,6 @@ export default function Home() {
 
       {/* MAIN CONTENT */}
 
-      {/* <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-        {products.slice(0, 5).map((product) => (
-          <ProductCard
-            key={product._id}
-            product={product}
-          />
-        ))}
-      </div> */}
       <div className="relative z-10 -mt-[32svh] rounded-t-[32px] border-t border-docmed-line bg-docmed-surface-low pb-16 sm:-mt-[30svh] sm:rounded-t-[40px] lg:-mt-[24svh]">
 
         <div className="mx-auto max-w-[1280px] px-4 pt-3 sm:px-8">
@@ -485,7 +471,7 @@ export default function Home() {
           </div>
 
           {/* QUICK SERVICES */}
-          <div className="mt-8 grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 lg:grid-cols-3">
             {SERVICES.map((service) => (
               <Link
                 key={service.title}
